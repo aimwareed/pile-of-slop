@@ -264,8 +264,8 @@ void CheatSecurity::RegisterCallbacks() {
 CheatSecurity::~CheatSecurity() = default;
 
 void CheatSecurity::OnInit(CommonInit&) {
-    DisarmReturnAddressChecks();
-    detectedEvents = EventSet(std::begin(detectedGameEvents), std::end(detectedGameEvents));
+    // DisarmReturnAddressChecks();
+    // detectedEvents = EventSet(std::begin(detectedGameEvents), std::end(detectedGameEvents));
 }
 
 void CheatSecurity::DisarmReturnAddressChecks() {
@@ -639,9 +639,9 @@ int CheatSecurity::GetFreezeTickCount(int tick) {
 }
 
 void CheatSecurity::OnPostFinishMove(LocalFinishMove& event) {
-    auto* commands = *reinterpret_cast<sdk::UserCmd***>(
+    auto* commands = *reinterpret_cast<sdk::UserCmd**>(
         reinterpret_cast<char*>(sdk::Input::s_input) + sdk::Input::m_pCommands);
-    auto* previous = commands[(event.commandNumber - 1) % 150];
+    auto* previous = &commands[(event.commandNumber - 1) % 150];
     auto* command = event.command;
 
     if (command->viewAngles.IsNull() || previous->viewAngles.IsNull()) return;

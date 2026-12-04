@@ -72,9 +72,9 @@ void LocalPlayer::RunMoveCallbacks(hk::CreateMove& event, sdk::CSPlayer* player)
 }
 
 void LocalPlayer::FinalizeMove(LocalFinishMove& finish, hk::CreateMove& event) {
-    *event.sendPacket = finish.isFiring;
-    if (finish.canAttack) *event.field24 -= 5;
-    if (finish.primaryReady)
+    *event.sendPacket = finish.sendPacket;
+    if (finish.burstMove) *event.field24 -= 5;
+    if (finish.restorePreMove)
         event.command->tickCount = g_cheatSecurity->GetFreezeTickCount(event.command->tickCount);
 }
 }

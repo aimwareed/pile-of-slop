@@ -75,19 +75,21 @@ void NetChan::HookNetChan(sdk::NetChan* netChannel) {
                        reinterpret_cast<void**>(&sendDatagram));
 
     struct MessageSlot {
-        sdk::NetMessageBinder* binder;
+        sdk::NetMessageBinder** binders;
         unsigned int fields4[2];
-        int type;
+        int binderCount;
         unsigned int field16;
     };
-    auto* slots = reinterpret_cast<MessageSlot*>(
-        reinterpret_cast<char*>(netChannel) + sdk::NetChan::m_NetMessages);
-    const int count = *reinterpret_cast<int*>(
-        reinterpret_cast<char*>(netChannel) + sdk::NetChan::m_NetMessages +
-        offsetof(MessageSlot, type));
-    for (int i = 0; i < count; ++i) {
-        auto* binder = slots[i].binder;
-        if (!binder || slots[i].type <= 0) continue;
+    static_assert(sizeof(MessageSlot) == 20);
+    static_assert(offsetof(MessageSlot, binderCount) == 12);
+
+    auto* messageList = reinterpret_cast<char*>(netChannel) + sdk::NetChan::m_NetMessages;
+    auto* slot = *reinterpret_cast<MessageSlot**>(messageList);
+    auto* slotEnd = slot + *reinterpret_cast<int*>(
+        messageList + offsetof(MessageSlot, binderCount));
+    for (; slot != slotEnd; ++slot) {
+        if (slot->binderCount <= 0) continue;
+        auto* binder = *slot->binders;
         const unsigned int type = binder->vtable->getType(binder);
         if (type >= binders.size()) binders.resize(type + 1);
         binders[type].Hook(binder);

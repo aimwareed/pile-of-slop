@@ -3,6 +3,8 @@
 
 #include "../aw-core-x86/crashhandler.hpp"
 
+#include <windows.h>
+
 namespace aw {
 namespace csgo {
 
@@ -29,7 +31,27 @@ void CheatThreadMain() {
 } // namespace csgo
 } // namespace aw
 
-extern "C" int __stdcall aw_csgo_threadmain(void* /*reserved*/) {
-    aw::csgo::CheatThreadMain();
-    return 0;
+DWORD WINAPI PanicThread(LPVOID lpParameter)
+{
+    static bool exit = false;
+	// don't let proceed unload until user press specified key
+	while (!exit)
+		::Sleep(500UL);
+
+	// call detach code and exit this thread
+	::FreeLibraryAndExitThread(static_cast<HMODULE>(lpParameter), EXIT_SUCCESS);
+}
+
+// BOOL APIENTRY aw_csgo_threadmain(HMODULE, DWORD, LPVOID) {
+//     aw::csgo::CheatThreadMain();
+// }
+BOOL APIENTRY DllMain(HMODULE hModule, DWORD dwReason, LPVOID) {
+    if (dwReason == DLL_PROCESS_ATTACH) {
+        // create panic thread, it isn't critical error if it fails
+        const HANDLE hThread = ::CreateThread(nullptr, 0U, &PanicThread, hModule, 0UL, nullptr);
+		if (hThread != nullptr)
+			::CloseHandle(hThread);
+        aw::csgo::CheatThreadMain();
+    }
+    return TRUE;
 }

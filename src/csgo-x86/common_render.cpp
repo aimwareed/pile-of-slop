@@ -39,12 +39,13 @@ void CommonRender::OnFrameEnd(hk::FrameEnd&) {
     g_renderSystem->Render();
     renderTime = static_cast<float>(timer.GetElapsedSeconds());
 
-    int debugPort = 0;
-    unsigned long returned = 0;
-    constexpr int processDebugPort = 7;
-    const long status = NtQueryInformationProcess(
-        reinterpret_cast<void*>(-1), processDebugPort, &debugPort, sizeof(debugPort), &returned);
-    if (status >= 0 && debugPort != 0) reinterpret_cast<void (*)()>(0)();
+    // that's a fucking antidebug 😭
+    // int debugPort = 0;
+    // unsigned long returned = 0;
+    // constexpr int processDebugPort = 7;
+    // const long status = NtQueryInformationProcess(
+    //     reinterpret_cast<void*>(-1), processDebugPort, &debugPort, sizeof(debugPort), &returned);
+    // if (status >= 0 && debugPort != 0) reinterpret_cast<void (*)()>(0)();
 }
 
 float CommonRender::GetRenderTime() { return renderTime; }
