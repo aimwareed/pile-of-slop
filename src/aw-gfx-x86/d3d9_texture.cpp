@@ -1,5 +1,5 @@
 #include "d3d9_texture.hpp"
-#include "DDSTextureLoader9.hpp"
+#include "DDSTextureLoader9.h"
 
 #ifndef NOMINMAX
 #define NOMINMAX
