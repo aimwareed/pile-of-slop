@@ -44,7 +44,7 @@ constexpr unsigned char readPacketsMask[] = {
     0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0xff, 0x00, 0xff,
     0x00, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0x00, 0xff, 0x00, 0x00, 0x00,
     0x00, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0x00, 0x00, 0x00, 0x00,
-    0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0x00, 0xff, 0xff, 0xff, 0xff
+    0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0x00, 0xff, 0xff, 0x00, 0xff
 };
 static_assert(sizeof(readPacketsPattern) == sizeof(readPacketsMask));
 
@@ -138,10 +138,10 @@ void SDKInitializer::InitPointers() {
     IsReady = reinterpret_cast<decltype(IsReady)>(
         FindPattern(clientdll.textStart, clientdll.textSize, 0x1753a96c, 0x1db842df, true));
     _CL_ReadPackets = reinterpret_cast<void*>(FindPattern(
-        clientdll.textStart, clientdll.textSize, readPacketsPattern, readPacketsMask,
+        enginedll.textStart, enginedll.textSize, readPacketsPattern, readPacketsMask,
         static_cast<unsigned int>(sizeof(readPacketsPattern)), true));
     NET_ProcessSocket = reinterpret_cast<decltype(NET_ProcessSocket)>(FindPattern(
-        clientdll.textStart, clientdll.textSize, processSocketPattern, processSocketMask,
+        enginedll.textStart, enginedll.textSize, processSocketPattern, processSocketMask,
         static_cast<unsigned int>(sizeof(processSocketPattern)), true));
 
     MD5_PseudoRandom = reinterpret_cast<decltype(MD5_PseudoRandom)>(FindPattern(clientdll.textStart, clientdll.textSize,
@@ -204,7 +204,7 @@ void SDKInitializer::InitPointers() {
          0x00, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00,
          0x00, 0xff, 0xff, 0xff, 0x00, 0xff, 0xff, 0xff, 0xff}, true));
 
-    const auto preventRent = FindPattern(clientdll.textStart, clientdll.textSize,
+    const auto preventRent = FindPattern(enginedll.textStart, enginedll.textSize,
                                          0xa46599ff, 0xfc383083, true);
     g_bPreventRent = readOperand<bool*>(preventRent + 2);
 

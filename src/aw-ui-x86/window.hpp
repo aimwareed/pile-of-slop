@@ -1,6 +1,7 @@
 #pragma once
 namespace aw::lua::ui { class LuaEditor; }
 namespace aw::csgo::ui { class SpectatorWindow; class MainWindow; class RadarWindow; }
+namespace devldr { class DesktopControlPanel; class DesktopUi; }
 
 #include "object.hpp"
 #include "window_components.hpp"
@@ -75,6 +76,8 @@ protected:
     void DrawHeader(WindowUpdate& frame);
     void HandleMovement(ObjectUpdate& update);
 private:
+    friend class ::devldr::DesktopUi;
+    friend class ::devldr::DesktopControlPanel;
     friend class ActiveBindsWindow;
     friend class aw::csgo::ui::SpectatorWindow;
     friend class aw::csgo::ui::RadarWindow;

@@ -72,10 +72,10 @@ struct ServerClass {
 class HLClient {
 public:
     struct VTable {
-        void* slots0to23[24];
-        bool (__thiscall *writeUsercmdDeltaToBuffer)(HLClient*, int, bf_write*, int, int, bool);
-        void* slots25to31[7];
+        void* slots0to7[8];
         ClientClass* (__thiscall *getAllClasses)(HLClient*);
+        void* slots9to23[15];
+        bool (__thiscall *writeUsercmdDeltaToBuffer)(HLClient*, int, bf_write*, int, int, bool);
     };
     const VTable* vtable;
     static HLClient* GetDynamic();

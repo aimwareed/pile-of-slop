@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "../aw-core-x86/mutex.hpp"
+#include "../aw-core-x86/string.hpp"
 #include "../aw-hk-x86/inputbase.hpp"
 #include "../aw-ui-x86/console.hpp"
 #include "../aw-ui-x86/alias.hpp"

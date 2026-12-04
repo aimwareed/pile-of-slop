@@ -196,7 +196,7 @@ bool CodeMapLoader::RelocateInstructionReferences() {
         for (auto& instruction : function.instructions) {
             const auto branch = GetBranch(instruction);
             if (branch) {
-                instruction.referencedAddresses.push_back(branch->target);
+                function.referencedAddresses.push_back(branch->target);
             }
         }
     }

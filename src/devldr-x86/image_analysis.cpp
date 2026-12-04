@@ -225,7 +225,7 @@ void ImageAnalysis::RewriteRelativeCalls() {
             std::uint32_t absolute = 0;
             std::memcpy(&absolute, instruction.encoding.data() + 1,
                         sizeof(absolute));
-            instruction.referencedAddresses.push_back(next + absolute);
+            function.referencedAddresses.push_back(next + absolute);
         }
     }
 }

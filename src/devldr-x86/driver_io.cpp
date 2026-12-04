@@ -6,9 +6,9 @@
 #include <cstring>
 
 extern "C" {
-__declspec(dllimport) NTSTATUS NTAPI NtCreateFile(
-    PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES, PIO_STATUS_BLOCK,
-    PLARGE_INTEGER, ULONG, ULONG, ULONG, ULONG, PVOID, ULONG);
+// __declspec(dllimport) NTSTATUS NTAPI NtCreateFile(
+//     PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES, PIO_STATUS_BLOCK,
+//     PLARGE_INTEGER, ULONG, ULONG, ULONG, ULONG, PVOID, ULONG);
 }
 
 namespace devldr {
@@ -106,7 +106,7 @@ std::optional<std::uintptr_t> DriverChannel::Allocate(
         return std::nullopt;
     }
     std::uint64_t result = 0;
-    std::memcpy(&result, request.data() + 28, sizeof(result));
+    std::memcpy(&result, request + 28, sizeof(result));
     return static_cast<std::uintptr_t>(result);
 }
 

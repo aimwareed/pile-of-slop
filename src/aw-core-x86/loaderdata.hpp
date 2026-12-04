@@ -3,10 +3,16 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <string_view>
 
 namespace aw {
 
 struct LoaderDataAMWR {
+    void Initialize(void* module = nullptr);
+    void FillRandomPayload();
+    void SetUserIndex(std::uint32_t first, std::uint32_t second);
+    void EncryptRootDirectory(std::wstring_view root);
+
     uint64_t GetBinfuserSeed() const;
     std::wstring GetRootDirectory() const;
     unsigned int GetUserId() const;

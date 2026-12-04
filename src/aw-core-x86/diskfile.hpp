@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -41,7 +42,9 @@ public:
     explicit operator bool() const;
 
     void Close();
+    std::uint64_t GetLastWriteTime() const;
     bool Read(void* buffer, int bytes);
+    std::vector<unsigned char> ReadAsBytes();
     std::string ReadAsString();
     int Size();
     bool Write(void* buffer, int bytes);
@@ -54,6 +57,8 @@ public:
     static bool ValidateLocalPath(DiskFilePath path);
 
 private:
+    static DiskFile OpenNativePath(const std::wstring& path, OpenMode mode);
+
     void* m_handle = InvalidFile;
 };
 

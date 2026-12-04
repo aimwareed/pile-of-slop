@@ -32,4 +32,9 @@ void CallbackMgrBase::SortCallbacks() {
     }
 }
 
+// devldr 0x461C40
+void CallbackMgrBase::ReleaseCallbacks() {
+    decltype(m_callbacks){}.swap(m_callbacks);
+}
+
 } // namespace aw

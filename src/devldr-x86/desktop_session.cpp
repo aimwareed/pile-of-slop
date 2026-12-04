@@ -29,12 +29,11 @@ hk::InputBase* ModuleWithFactory<hk::InputBase>::CreateModule() {
 } // namespace aw
 
 namespace devldr {
-namespace {
 
 extern "C" __declspec(dllimport) NTSTATUS NTAPI RtlAdjustPrivilege(
     ULONG, BOOLEAN, BOOLEAN, PBOOLEAN);
 
-std::uint32_t volumeSerialNumber = 0x12345678u;
+DWORD volumeSerialNumber = 0x12345678u;
 
 // Startup at 0x406450 also seeds loader identity, records the system-volume
 // serial and enables the debug/loader privilege before constructing modules.
@@ -76,8 +75,6 @@ void ExecuteCommandLineCommands() {
         cursor = end;
     }
 }
-
-} // namespace
 
 class DesktopSession : public aw::Module<DesktopSession> {
 public:

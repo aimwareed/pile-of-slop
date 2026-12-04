@@ -19,6 +19,7 @@ public:
     void SetDefault() override;
     void Reset() override;
     int GetValue();
+    bool IsOpen() const { return open; }
     const std::string& GetSelectedOption() const { return options[value]; }
     void SetValue(int index);
     void SetDefaultValue(int index);

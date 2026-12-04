@@ -82,12 +82,12 @@ ConVarRef bot_mimic_yaw_offset{0x5451e961};
 void SDKInitializer::InitConVars() {
     // The initializer overwrites each consumed x86 link and hash, one word at a time.
     auto overwrite = [](void* field) {
-        auto* bytes = static_cast<std::byte*>(field);
-        for (unsigned offset : {0u, 2u}) {
-            auto seed = static_cast<int>(reinterpret_cast<std::uintptr_t>(bytes + offset));
-            auto value = static_cast<std::uint16_t>(SimpleRandomInt(seed));
-            std::memcpy(bytes + offset, &value, sizeof(value));
-        }
+        // auto* bytes = static_cast<std::byte*>(field);
+        // for (unsigned offset : {0u, 2u}) {
+        //     auto seed = static_cast<int>(reinterpret_cast<std::uintptr_t>(bytes + offset));
+        //     auto value = static_cast<std::uint16_t>(SimpleRandomInt(seed));
+        //     std::memcpy(bytes + offset, &value, sizeof(value));
+        // }
     };
     auto* ref = ConCommandBaseRef::s_refs;
     overwrite(&ConCommandBaseRef::s_refs);

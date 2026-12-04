@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
 
 namespace aw {
 
@@ -11,6 +12,10 @@ public:
 
     int Rand15();
     int Rand32();
+    int Rand15Raw();
+    unsigned char RandLetter();
+    void FillBytes(unsigned char* first, unsigned char* last);
+    int Int32(int minVal, int maxVal);
 
 protected:
     // Field names are inferred from the x86 state transitions.
@@ -48,5 +53,7 @@ public:
 
 unsigned char SimpleRandomByte(int seed);
 int SimpleRandomInt(int seed);
+std::wstring SimpleRandomWideString(int length);
+SimpleRandomBase64& SharedSimpleRandom();
 
 } // namespace aw

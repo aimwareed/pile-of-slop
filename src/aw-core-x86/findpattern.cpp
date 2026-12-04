@@ -6,6 +6,7 @@
 
 namespace aw {
 
+#pragma optimize("", on)
 unsigned int FindPattern(unsigned int start, unsigned int size, unsigned int targetCrc32, unsigned int bitmask, bool required) {
     unsigned char byteMask[32]{};
     for (int i = 0; i < 32; ++i) {
@@ -50,6 +51,7 @@ unsigned int FindPattern(unsigned int start, unsigned int size, const unsigned c
     }
     return 0;
 }
+#pragma optimize("", off)
 
 unsigned int FindPattern(unsigned int start, unsigned int size, std::initializer_list<unsigned char> pattern, std::initializer_list<unsigned char> mask, bool required) {
     return FindPattern(start, size, pattern.begin(), mask.begin(), static_cast<unsigned int>(pattern.size()), required);

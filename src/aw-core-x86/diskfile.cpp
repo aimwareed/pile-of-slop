@@ -54,6 +54,17 @@ void DiskFile::Close() {
     }
 }
 
+// devldr 0x4641E0
+std::uint64_t DiskFile::GetLastWriteTime() const {
+    FILETIME lastWriteTime;
+    if (!GetFileTime(m_handle, nullptr, nullptr, &lastWriteTime)) {
+        return 0;
+    }
+
+    return (static_cast<std::uint64_t>(lastWriteTime.dwHighDateTime) << 32) |
+           lastWriteTime.dwLowDateTime;
+}
+
 bool DiskFile::ValidateLocalPath(DiskFilePath path) {
     const std::wstring& s = path.Get();
     for (size_t i = 0; i < s.size(); ++i) {
@@ -134,6 +145,11 @@ DiskFile DiskFile::Open(DiskFilePath path, OpenMode mode) {
         }
     }
 
+    return OpenNativePath(fullPath, mode);
+}
+
+// devldr 0x464590 opens a path after the caller has resolved it.
+DiskFile DiskFile::OpenNativePath(const std::wstring& path, OpenMode mode) {
     DWORD access = 0;
     DWORD creation = 0;
     switch (mode) {
@@ -152,7 +168,7 @@ DiskFile DiskFile::Open(DiskFilePath path, OpenMode mode) {
     }
 
     HANDLE h = CreateFileW(
-        fullPath.c_str(),
+        path.c_str(),
         access,
         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
         nullptr,
@@ -166,6 +182,16 @@ bool DiskFile::Read(void* buffer, int bytes) {
     DWORD read = 0;
     return ReadFile(m_handle, buffer, static_cast<DWORD>(bytes), &read, nullptr) &&
            read == static_cast<DWORD>(bytes);
+}
+
+// devldr 0x464670
+std::vector<unsigned char> DiskFile::ReadAsBytes() {
+    const int size = Size();
+    std::vector<unsigned char> bytes(size);
+    if (!Read(bytes.data(), size)) {
+        return {};
+    }
+    return bytes;
 }
 
 std::string DiskFile::ReadAsString() {

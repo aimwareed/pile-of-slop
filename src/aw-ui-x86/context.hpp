@@ -3,6 +3,7 @@ namespace aw::csgo::ui { class WeaponGroupbox; class HitboxSelection; class Spec
 namespace aw::lua { class LibGui; }
 namespace aw::lua::ui { class LuaScriptsTab; }
 namespace aw::lua::ui { class LuaEditor; }
+namespace devldr { class DesktopControlPanel; class DesktopSession; class DesktopUi; }
 
 #include "dpi.hpp"
 #include "../aw-core-x86/mutex.hpp"
@@ -81,7 +82,10 @@ public:
     bool IsActive();
     bool HasTextInputFocus() const { return preventInput; }
     gfx::RenderSystem* GetRenderSystem() const { return renderSystem; }
-private:
+// private:
+    friend class ::devldr::DesktopSession;
+    friend class ::devldr::DesktopUi;
+    friend class ::devldr::DesktopControlPanel;
     friend class FileBrowser;
     friend class aw::csgo::ui::WeaponGroupbox;
     friend class aw::csgo::ui::HitboxSelection;

@@ -51,7 +51,7 @@ NTSTATUS WriteVirtualMemory(HANDLE process, void* address,
                             std::size_t* written);
 NTSTATUS OpenProcessWithAttributes(PHANDLE process, ACCESS_MASK access,
                                    POBJECT_ATTRIBUTES attributes,
-                                   PCLIENT_ID clientId);
+                                   CLIENT_ID* clientId);
 NTSTATUS CreateRemoteThreadEx(HANDLE* thread, ACCESS_MASK access,
                               POBJECT_ATTRIBUTES attributes, HANDLE process,
                               PVOID startAddress, PVOID parameter,

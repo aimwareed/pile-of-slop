@@ -28,8 +28,6 @@ CSPlayer* GetCSPlayer(int index) {
     return entity && entity->IsA<CSPlayer>(true) ? static_cast<CSPlayer*>(entity) : nullptr;
 }
 
-int CSPlayer::__init_HasDefuser() { return GetRecvPropOffset(__table_DT_CSPlayer, 0xb68e16dd); }
-int CSPlayer::__prop_HasDefuser = __init_HasDefuser();
 bool CSPlayer::IsEnemyTo(BaseEntity* entity) {
     if (entity->IsA<CSPlayer>(true) && game_type->SilentGetInt() == 6 && game_mode->SilentGetInt() == 0) {
         int survivalTeam = entity->Property<int>(__prop_GetSurvivalTeam);
@@ -91,6 +89,8 @@ float CSPlayer::TraceDamage(float damage, float armorRatio, int group, float hea
 
 RecvTable* CSPlayer::__init_DT_CSPlayer() { return GetRecvTableInternal(0x8b5a9bc0); }
 RecvTable* CSPlayer::__table_DT_CSPlayer = __init_DT_CSPlayer();
+int CSPlayer::__init_HasDefuser() { return GetRecvPropOffset(__table_DT_CSPlayer, 0xb68e16dd); }
+int CSPlayer::__prop_HasDefuser = __init_HasDefuser();
 int CSPlayer::__init_ArmorValue() { return GetRecvPropOffset(__table_DT_CSPlayer, 0xe32da027); }
 int CSPlayer::__prop_ArmorValue = __init_ArmorValue();
 int CSPlayer::__init_HasHelmet() { return GetRecvPropOffset(__table_DT_CSPlayer, 0x9b33d799); }

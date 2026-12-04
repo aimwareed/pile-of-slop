@@ -315,11 +315,11 @@ std::optional<std::uint32_t> CoffImage::RvaToFileOffset(
         nt->FileHeader.SizeOfOptionalHeader;
     for (WORD index = 0; index < nt->FileHeader.NumberOfSections; ++index) {
         const auto* section =
-            At<IMAGE_SECTION_HEADER>(bytes, sectionOffset + index * sizeof(*section));
+            At<IMAGE_SECTION_HEADER>(bytes, sectionOffset + index * sizeof(IMAGE_SECTION_HEADER));
         if (!section) {
             break;
         }
-        const std::uint32_t span =
+        const DWORD span =
             std::max(section->Misc.VirtualSize, section->SizeOfRawData);
         if (rva >= section->VirtualAddress &&
             rva < section->VirtualAddress + span) {
@@ -369,7 +369,7 @@ std::optional<std::uint32_t> CoffImage::FileOffsetToRva(
         nt->FileHeader.SizeOfOptionalHeader;
     for (WORD index = 0; index < nt->FileHeader.NumberOfSections; ++index) {
         const auto* section =
-            At<IMAGE_SECTION_HEADER>(bytes, sectionOffset + index * sizeof(*section));
+            At<IMAGE_SECTION_HEADER>(bytes, sectionOffset + index * sizeof(IMAGE_SECTION_HEADER));
         if (!section) {
             break;
         }

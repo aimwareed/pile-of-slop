@@ -1,6 +1,7 @@
 #include "direct_syscall.hpp"
 
 #include "../aw-core-x86/crc32.hpp"
+#include "process_query.hpp"
 
 extern "C" {
 __declspec(dllimport) NTSTATUS NTAPI NtAllocateVirtualMemory(
@@ -14,13 +15,13 @@ __declspec(dllimport) NTSTATUS NTAPI NtReadVirtualMemory(
 __declspec(dllimport) NTSTATUS NTAPI NtWriteVirtualMemory(
     HANDLE, PVOID, PVOID, SIZE_T, PSIZE_T);
 __declspec(dllimport) NTSTATUS NTAPI NtOpenProcess(
-    PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES, PCLIENT_ID);
+    PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES, CLIENT_ID*);
 __declspec(dllimport) NTSTATUS NTAPI NtCreateThreadEx(
     PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES, HANDLE, PVOID, PVOID,
     ULONG, SIZE_T, SIZE_T, SIZE_T, PVOID);
-__declspec(dllimport) NTSTATUS NTAPI NtDeviceIoControlFile(
-    HANDLE, HANDLE, PVOID, PIO_STATUS_BLOCK, ULONG, PVOID, ULONG,
-    PVOID, ULONG);
+// __declspec(dllimport) NTSTATUS NTAPI NtDeviceIoControlFile(
+//     HANDLE, HANDLE, PIO_APC_ROUTINE, PVOID, PIO_STATUS_BLOCK, ULONG, PVOID, ULONG,
+//     PVOID, ULONG);
 }
 
 namespace devldr {
@@ -148,7 +149,7 @@ NTSTATUS WriteVirtualMemory(HANDLE process, void* address,
 
 NTSTATUS OpenProcessWithAttributes(PHANDLE process, ACCESS_MASK access,
                                    POBJECT_ATTRIBUTES attributes,
-                                   PCLIENT_ID clientId) {
+                                   CLIENT_ID* clientId) {
     return NtOpenProcess(process, access, attributes, clientId);
 }
 
@@ -166,8 +167,7 @@ NTSTATUS DeviceIoControl(HANDLE file, HANDLE event, PVOID apcContext,
                          PIO_STATUS_BLOCK status, ULONG code,
                          PVOID input, ULONG inputSize, PVOID output,
                          ULONG outputSize) {
-    return NtDeviceIoControlFile(file, event, apcContext, status, code, input,
-                                 inputSize, output, outputSize);
+    return STATUS_UNSUCCESSFUL; // NtDeviceIoControlFile(file, event, apcContext, status, code, input, inputSize, output, outputSize);
 }
 
 } // namespace devldr

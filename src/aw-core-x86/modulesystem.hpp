@@ -7,7 +7,9 @@ namespace aw {
 
 class ModuleSystem : public ModuleMgr, public CallbackMgrBase {
 public:
+    ~ModuleSystem();
     void Init(void (*setupFn)(ModuleSystem*));
+    void ReleaseModules();
     int GetInitThreadId() const { return m_initThreadId; }
 
 protected:
@@ -15,6 +17,7 @@ protected:
     void ModuleInit(void (*setupFn)(ModuleSystem*));
     void PostInit();
     void PreInit();
+    void WaitForCallbacks();
     static void StaticInit();
 
     bool m_inInit = false;

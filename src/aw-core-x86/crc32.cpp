@@ -69,10 +69,37 @@ uint32_t Crc32Str(const char* str, unsigned int maxLen) {
     return ~crc;
 }
 
+uint32_t Crc32StrWide(const wchar_t* str) {
+    uint32_t crc = 0xFFFFFFFFu;
+    while (*str) {
+        const uint8_t b = static_cast<uint8_t>(*str++);
+        crc = g_crc32Table[0][(crc ^ b) & 0xFFu] ^ (crc >> 8);
+    }
+    return ~crc;
+}
+
+uint32_t Crc32StrWide(const wchar_t* str, unsigned int maxLen) {
+    uint32_t crc = 0xFFFFFFFFu;
+    while (*str && maxLen-- > 0) {
+        const uint8_t b = static_cast<uint8_t>(*str++);
+        crc = g_crc32Table[0][(crc ^ b) & 0xFFu] ^ (crc >> 8);
+    }
+    return ~crc;
+}
+
 uint32_t Crc32StrLower(const char* str, unsigned int maxLen) {
     uint32_t crc = 0xFFFFFFFFu;
     while (*str && maxLen-- > 0) {
         const uint8_t b = static_cast<uint8_t>(AnsiToLower(static_cast<unsigned char>(*str++)));
+        crc = g_crc32Table[0][(crc ^ b) & 0xFFu] ^ (crc >> 8);
+    }
+    return ~crc;
+}
+
+uint32_t Crc32StrWideLower(const wchar_t* str, unsigned int maxLen) {
+    uint32_t crc = 0xFFFFFFFFu;
+    while (*str && maxLen-- > 0) {
+        const uint8_t b = static_cast<uint8_t>(AnsiToLower(*str++));
         crc = g_crc32Table[0][(crc ^ b) & 0xFFu] ^ (crc >> 8);
     }
     return ~crc;

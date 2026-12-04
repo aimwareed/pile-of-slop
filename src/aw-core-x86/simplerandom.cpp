@@ -22,6 +22,45 @@ int SimpleRandomBase32::Rand32() {
     return static_cast<int>((hi << 16) | lo);
 }
 
+int SimpleRandomBase32::Rand15Raw() {
+    m_state = 1103515245u * m_state + 12345u;
+    return static_cast<std::int32_t>(m_state) / 65536;
+}
+
+unsigned char SimpleRandomBase32::RandLetter() {
+    const int selector = Rand15Raw();
+    const int value = Rand15Raw();
+    const int letter = ((value >> 16) & 0x7fff) % 25;
+    return static_cast<unsigned char>((selector & 1) ? 'a' + letter : 'A' + letter);
+}
+
+void SimpleRandomBase32::FillBytes(unsigned char* first, unsigned char* last) {
+    while (first != last) {
+        *first++ = static_cast<unsigned char>(Rand15Raw());
+    }
+}
+
+int SimpleRandomBase32::Int32(int minVal, int maxVal) {
+    const std::int32_t first = Rand15Raw();
+    const std::uint32_t low = static_cast<std::uint32_t>(first) & 0x7fffu;
+    const std::uint32_t next = static_cast<std::uint32_t>(Rand15Raw()) & 0x7fffu;
+    const std::uint32_t upperA =
+        static_cast<std::uint32_t>(Rand15Raw()) & 0x7fffu;
+    const std::uint32_t upperB =
+        static_cast<std::uint32_t>(Rand15Raw()) & 0x7fffu;
+    const std::uint32_t combined =
+        (low + next) | ((upperA + upperB) << 16);
+    const std::int32_t signedCombined = static_cast<std::int32_t>(combined);
+    const std::uint32_t magnitude = signedCombined < 0
+                                        ? 0u - combined
+                                        : combined;
+    const std::uint32_t span =
+        static_cast<std::uint32_t>(maxVal) -
+        static_cast<std::uint32_t>(minVal) + 1u;
+    return static_cast<int>(static_cast<std::uint32_t>(minVal) +
+                            magnitude % span);
+}
+
 SimpleRandomBase64::SimpleRandomBase64() {
     SetSeed(__rdtsc());
 }
@@ -74,6 +113,23 @@ unsigned char SimpleRandomByte(int seed) {
 
 int SimpleRandomInt(int seed) {
     return static_cast<int32_t>(1103515245u * static_cast<uint32_t>(seed) + 12345u);
+}
+
+std::wstring SimpleRandomWideString(int length) {
+    SimpleRandomBase32 random;
+    std::wstring result;
+    if (length > 0) {
+        result.reserve(static_cast<std::size_t>(length));
+    }
+    for (int index = 0; index < length; ++index) {
+        result.push_back(static_cast<wchar_t>(random.RandLetter()));
+    }
+    return result;
+}
+
+SimpleRandomBase64& SharedSimpleRandom() {
+    static SimpleRandomBase64 random;
+    return random;
 }
 
 } // namespace aw

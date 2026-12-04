@@ -147,7 +147,7 @@ std::uintptr_t ResolveExportStubByHash(PEImage& image,
     }
     const auto* code = image.ImageBytes().data() + rva;
     if (pe32Plus) {
-        if (code[0] != 0xFF || code[1] != 0x25 ||
+        if (code[0] != std::byte(0xFF) || code[1] != std::byte(0x25) ||
             image.ImageBytes().size() - rva < 14) {
             return 0;
         }
@@ -155,8 +155,8 @@ std::uintptr_t ResolveExportStubByHash(PEImage& image,
         std::memcpy(&target, code + 6, sizeof(target));
         return static_cast<std::uintptr_t>(target);
     }
-    if (code[0] == 0xB8 && image.ImageBytes().size() - rva >= 6 &&
-        (code[5] == 0xFF || code[5] == 0xC3 || code[5] == 0xE9)) {
+    if (code[0] == std::byte(0xB8) && image.ImageBytes().size() - rva >= 6 &&
+        (code[5] == std::byte(0xFF) || code[5] == std::byte(0xC3) || code[5] == std::byte(0xE9))) {
         std::uint32_t target = 0;
         std::memcpy(&target, code + 1, sizeof(target));
         return target;

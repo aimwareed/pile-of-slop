@@ -20,8 +20,12 @@ __declspec(dllimport) NTSTATUS NTAPI NtReadVirtualMemory(
     HANDLE, PVOID, PVOID, SIZE_T, PSIZE_T);
 __declspec(dllimport) NTSTATUS NTAPI NtWriteVirtualMemory(
     HANDLE, PVOID, PVOID, SIZE_T, PSIZE_T);
-__declspec(dllimport) NTSTATUS NTAPI NtQueryInformationProcess(
-    HANDLE, PROCESSINFOCLASS, PVOID, ULONG, PULONG);
+__declspec(dllimport) NTSTATUS NTAPI NtOpenProcess(
+    PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES, CLIENT_ID*);
+// __declspec(dllimport) NTSTATUS NTAPI NtQueryInformationThread(
+//     HANDLE, THREADINFOCLASS, PVOID, ULONG, PULONG);
+// __declspec(dllimport) NTSTATUS NTAPI NtQueryInformationProcess(
+//     HANDLE, PROCESSINFOCLASS, PVOID, ULONG, PULONG);
 }
 
 namespace devldr {
@@ -34,7 +38,48 @@ constexpr SYSTEM_INFORMATION_CLASS systemProcessInformation =
     static_cast<SYSTEM_INFORMATION_CLASS>(5);
 constexpr NTSTATUS statusInfoLengthMismatch =
     static_cast<NTSTATUS>(0xC0000004L);
+constexpr NTSTATUS statusProcedureNotFound =
+    static_cast<NTSTATUS>(0xC000007AL);
 constexpr DWORD currentProcessId = static_cast<DWORD>(-1);
+
+struct ThreadBasicInformationData {
+    NTSTATUS exitStatus;
+    PVOID tebBaseAddress;
+    CLIENT_ID clientId;
+    ULONG_PTR affinityMask;
+    LONG priority;
+    LONG basePriority;
+};
+
+struct WindowSearchState {
+    const WindowSearch* search;
+    HWND result;
+};
+
+BOOL WINAPI FindProcessWindowCallback(HWND window, LPARAM parameter) {
+    auto& state = *reinterpret_cast<WindowSearchState*>(parameter);
+    DWORD processId = 0;
+    if (!GetWindowThreadProcessId(window, &processId) ||
+        processId != state.search->processId) {
+        return TRUE;
+    }
+
+    wchar_t text[1024]{};
+    if (!state.search->className.empty()) {
+        GetClassNameW(window, text, static_cast<int>(std::size(text)));
+        if (state.search->className != text) {
+            return TRUE;
+        }
+    }
+    if (!state.search->title.empty()) {
+        GetWindowTextW(window, text, static_cast<int>(std::size(text)));
+        if (state.search->title != text) {
+            return TRUE;
+        }
+    }
+    state.result = window;
+    return FALSE;
+}
 
 NtQuerySystemInformationFn ResolveSystemInformation() {
     static const auto query = reinterpret_cast<NtQuerySystemInformationFn>(
@@ -56,7 +101,7 @@ std::wstring Lowercase(std::wstring value) {
 ProcessSnapshot::ProcessSnapshot() {
     const auto query = ResolveSystemInformation();
     if (!query) {
-        status = STATUS_PROCEDURE_NOT_FOUND;
+        status = statusProcedureNotFound;
         return;
     }
 
@@ -164,37 +209,9 @@ std::optional<DWORD> ProcessSnapshot::NewestParentOf(DWORD processId) const {
 // 0x467910 enumerates top-level windows for the target process and applies
 // optional exact class-name and title filters.
 HWND FindProcessWindow(const WindowSearch& search) {
-    struct State {
-        const WindowSearch* search;
-        HWND result;
-    } state{&search, nullptr};
-
-    EnumWindows(
-        [](HWND window, LPARAM parameter) -> BOOL {
-            auto& state = *reinterpret_cast<State*>(parameter);
-            DWORD processId = 0;
-            if (!GetWindowThreadProcessId(window, &processId) ||
-                processId != state.search->processId) {
-                return TRUE;
-            }
-
-            wchar_t text[1024]{};
-            if (!state.search->className.empty()) {
-                GetClassNameW(window, text, static_cast<int>(std::size(text)));
-                if (state.search->className != text) {
-                    return TRUE;
-                }
-            }
-            if (!state.search->title.empty()) {
-                GetWindowTextW(window, text, static_cast<int>(std::size(text)));
-                if (state.search->title != text) {
-                    return TRUE;
-                }
-            }
-            state.result = window;
-            return FALSE;
-        },
-        reinterpret_cast<LPARAM>(&state));
+    WindowSearchState state{&search, nullptr};
+    EnumWindows(FindProcessWindowCallback,
+                reinterpret_cast<LPARAM>(&state));
     return state.result;
 }
 
@@ -219,14 +236,14 @@ bool PrimeRemoteThreadContext(DWORD processId, DWORD threadId) {
     const bool gathered = GetThreadContext(thread, &context) != FALSE;
     context.ContextFlags &= gathered ? static_cast<DWORD>(-1) : 0;
 
-    THREAD_BASIC_INFORMATION information{};
+    ThreadBasicInformationData information{};
     ULONG returned = 0;
     std::array<std::byte, 0xFBC> stack{};
     SIZE_T read = 0;
-    if (NtQueryInformationThread(thread, ThreadBasicInformation, &information,
+    if (NtQueryInformationThread(thread, /* ThreadBasicInformation */ THREADINFOCLASS(0), &information,
                                  sizeof(information), &returned) >= 0) {
         ReadProcessMemory(process,
-                          information.TebBaseAddress, stack.data(),
+                          information.tebBaseAddress, stack.data(),
                           stack.size(), &read);
     }
 
