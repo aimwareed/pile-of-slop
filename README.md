@@ -4,7 +4,7 @@
 
 # state
 
-- devldr crashes on launch, do not care enough to fix it yet
+- devldr starts, loadmodule command is not registring
 - csgo injects, looks like everything works: menu, visuals, ragebot, misc options; crashes on game exit
 - custom crt does not work, as a temporary hack i pasted the DllMain from qo0-base, inject with your favorite loadlibrary injector
 

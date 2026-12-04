@@ -61,7 +61,7 @@ bool LessNoCase(const std::string& left, std::string& right) {
 }
 
 std::string CurrentOption(aw::ui::Combobox& box) {
-    if (box.GetValue() < 0) {
+    if (box.GetOptionsCount() <= 0 || box.GetValue() < 0) {
         return {};
     }
     return box.GetSelectedOption();

@@ -24,6 +24,7 @@ public:
     void SetValue(int index);
     void SetDefaultValue(int index);
     void SetOptions(const std::vector<std::string>& values);
+    int GetOptionsCount() { return options.size(); }
 private:
     friend class aw::csgo::ui::VisualsSkins;
     friend class ActiveBinds;
