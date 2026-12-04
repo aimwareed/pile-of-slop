@@ -1,0 +1,61 @@
+#include "weapon_csbase.hpp"
+#include "classhelper.hpp"
+#include "sdk.hpp"
+#include "../aw-core-x86/findpattern.hpp"
+#include <cstring>
+
+namespace aw::csgo::sdk {
+
+RecvTable* BaseCombatWeapon::__init_DT_BaseCombatWeapon() { return GetRecvTableInternal(0xb3d4d8b4); }
+RecvTable* BaseCombatWeapon::__table_DT_BaseCombatWeapon = __init_DT_BaseCombatWeapon();
+int BaseCombatWeapon::__init_GetClip1() { return GetRecvPropOffset(__table_DT_BaseCombatWeapon, 0x83ee4e8e); }
+int BaseCombatWeapon::__prop_GetClip1 = __init_GetClip1();
+int BaseCombatWeapon::__init_GetNextPrimaryAttack() { return GetRecvPropOffset(__table_DT_BaseCombatWeapon, 0xd7f7db50); }
+int BaseCombatWeapon::__prop_GetNextPrimaryAttack = __init_GetNextPrimaryAttack();
+int BaseCombatWeapon::__init_GetNextSecondaryAttack() { return GetRecvPropOffset(__table_DT_BaseCombatWeapon, 0x429ea39a); }
+int BaseCombatWeapon::__prop_GetNextSecondaryAttack = __init_GetNextSecondaryAttack();
+int BaseCombatWeapon::__init_GetOwner() { return GetRecvPropOffset(__table_DT_BaseCombatWeapon, 0xd775400f); }
+int BaseCombatWeapon::__prop_GetOwner = __init_GetOwner();
+int BaseCombatWeapon::__init_GetViewModelIndex() { return GetRecvPropOffset(__table_DT_BaseCombatWeapon, 0x761b8bd9); }
+int BaseCombatWeapon::__prop_GetViewModelIndex = __init_GetViewModelIndex();
+int BaseCombatWeapon::__init_GetWeaponWorldModel() { return GetRecvPropOffset(__table_DT_BaseCombatWeapon, 0xff3240bd); }
+int BaseCombatWeapon::__prop_GetWeaponWorldModel = __init_GetWeaponWorldModel();
+int BaseCombatWeapon::__init_GetWorldModelIndex() { return GetRecvPropOffset(__table_DT_BaseCombatWeapon, 0x5eef26a7); }
+int BaseCombatWeapon::__prop_GetWorldModelIndex = __init_GetWorldModelIndex();
+
+int& BaseCombatWeapon::GetActivity() {
+    static int offset = 0;
+    if (!offset) {
+        const auto instruction = FindPattern(clientdll.textStart, clientdll.textSize,
+            {0x81, 0xbe, 0x00, 0x00, 0x00, 0x00, 0xd0, 0x00, 0x00, 0x00, 0x74, 0x00,
+             0x8b, 0xce, 0xe8},
+            {0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00,
+             0xff, 0xff, 0xff}, true);
+        std::memcpy(&offset, reinterpret_cast<const void*>(instruction + 2), sizeof(offset));
+    }
+    return *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + offset);
+}
+
+float& BaseCombatWeapon::GetLastFireBulletTime() {
+    static int offset = 0;
+    if (!offset) {
+        const auto instruction = FindPattern(clientdll.textStart, clientdll.textSize,
+            {0xf3, 0x0f, 0x5c, 0x80, 0x00, 0x00, 0x00, 0x00, 0x0f, 0x2f, 0x05, 0x00,
+             0x00, 0x00, 0x00, 0x0f, 0x86, 0x00, 0x00, 0x00, 0x00, 0xf3, 0x0f, 0x11,
+             0x88, 0x00, 0x00, 0x00, 0x00, 0x8b, 0x45, 0x00, 0xb9, 0x00, 0x00, 0x00,
+             0x00, 0xf3, 0x0f, 0x7e, 0x00, 0x8b, 0x40, 0x00, 0x66, 0x0f, 0xd6, 0x44,
+             0x24, 0x00, 0xf3, 0x0f, 0x10, 0x44, 0x24, 0x00, 0xf3, 0x0f, 0x58, 0x45,
+             0x00, 0x89, 0x44, 0x24, 0x00, 0xa1, 0x00, 0x00, 0x00, 0x00, 0xf3, 0x0f,
+             0x11, 0x44, 0x24, 0x00, 0xff, 0x50},
+            {0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00,
+             0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff,
+             0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0xff, 0x00, 0x00, 0x00,
+             0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0xff, 0xff, 0xff, 0xff,
+             0xff, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0xff, 0xff, 0xff, 0xff,
+             0x00, 0xff, 0xff, 0xff, 0x00, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff,
+             0xff, 0xff, 0xff, 0x00, 0xff, 0xff}, true);
+        std::memcpy(&offset, reinterpret_cast<const void*>(instruction + 4), sizeof(offset));
+    }
+    return *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + offset);
+}
+} // namespace aw::csgo::sdk

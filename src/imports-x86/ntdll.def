@@ -1,0 +1,10 @@
+; Build with llvm-dlltool -m i386 -k -d ntdll.def -l ntdll.lib
+LIBRARY ntdll.dll
+EXPORTS
+    NtProtectVirtualMemory@20
+    NtFreeVirtualMemory@16
+    NtDelayExecution@8
+    NtQueryInformationProcess@20
+    NtQueryVirtualMemory@24
+    NtAllocateVirtualMemory@24
+    NtTerminateProcess@8

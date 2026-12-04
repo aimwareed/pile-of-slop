@@ -1,0 +1,4 @@
+; Build with llvm-dlltool -m i386 -k -d shell32.def -l shell32.lib
+LIBRARY SHELL32.dll
+EXPORTS
+    ShellExecuteW@24

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ttFont sfntVersion="\x00\x01\x00\x00">
+  <fpgm>
+    <assembly>
+      NPUSHB[ ] 0
+      FDEF[ ]
+        /* Stack on entry, bottom first: destination CVT, reference CVT, round mode. */
+        SROUND[ ]
+        RCVT[ ]
+        DUP[ ]
+        PUSHB[ ] 3
+        CINDEX[ ]
+        RCVT[ ]
+        SWAP[ ]
+        SUB[ ]
+        ROUND[00]
+        /* Add the grid-rounded reference to the super-rounded difference. */
+        RTG[ ]
+        SWAP[ ]
+        ROUND[00]
+        ADD[ ]
+        WCVTP[ ]
+      ENDF[ ]
+    </assembly>
+  </fpgm>
+</ttFont>

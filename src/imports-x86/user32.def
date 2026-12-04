@@ -1,0 +1,23 @@
+; Build with llvm-dlltool -m i386 -k -d user32.def -l user32.lib
+LIBRARY USER32.dll
+EXPORTS
+    GetCursorPos@4
+    SetWindowLongW@12
+    GetRawInputData@20
+    GetForegroundWindow@0
+    GetWindowLongW@8
+    ScreenToClient@8
+    EmptyClipboard@0
+    GetClipboardData@4
+    SetClipboardData@8
+    CloseClipboard@0
+    OpenClipboard@4
+    GetWindowThreadProcessId@8
+    MessageBoxA@16
+    IsIconic@4
+    GetWindowTextW@12
+    GetClientRect@8
+    EnumWindows@8
+    CallWindowProcW@20
+    IsClipboardFormatAvailable@4
+    GetClassNameW@12

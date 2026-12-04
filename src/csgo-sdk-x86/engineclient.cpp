@@ -1,0 +1,56 @@
+#include "engineclient.hpp"
+#include "interface.hpp"
+#include "../aw-core-x86/findpattern.hpp"
+#include "../aw-core-x86/processmodule.hpp"
+
+namespace {
+constexpr unsigned char netMessagesPattern[] = {
+    0x8b, 0x8a, 0x00, 0x00, 0x00, 0x00, 0x83, 0x7c, 0x81, 0x00, 0x00, 0x0f, 0x8e, 0x00, 0x00, 0x00,
+    0x00, 0x8b, 0x04, 0x81, 0x8b, 0x30, 0x89, 0x74, 0x24, 0x00, 0x85, 0xf6, 0x0f, 0x84, 0x00, 0x00,
+    0x00, 0x00, 0xff, 0x15, 0x00, 0x00, 0x00, 0x00, 0x89, 0x54, 0x24, 0x00, 0x8b, 0x55, 0x00, 0x89,
+    0x44, 0x24, 0x00, 0x8b, 0x4a, 0x00, 0x85, 0xc9, 0x75, 0x00, 0x89, 0x4c, 0x24,
+};
+
+constexpr unsigned char netMessagesMask[] = {
+    0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x00,
+    0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00,
+    0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0xff, 0xff, 0x00, 0xff,
+    0xff, 0xff, 0x00, 0xff, 0xff, 0x00, 0xff, 0xff, 0xff, 0x00, 0xff, 0xff, 0xff,
+};
+
+static_assert(sizeof(netMessagesPattern) == sizeof(netMessagesMask));
+}
+
+namespace aw::csgo::sdk {
+EngineClient* EngineClient::s_ptr = GetDynamic();
+EngineClient* EngineClient::Get() { return s_ptr; }
+EngineClient* EngineClient::GetDynamic() {
+    return static_cast<EngineClient*>(GetModuleInterface(0x65b679de, 0xa2478a0d));
+}
+CSPlayer** s_localplayer;
+BaseClientState* s_clientState;
+BaseClientState* GetClientState() { return s_clientState; }
+CSPlayer* GetLocalPlayer() { return *s_localplayer; }
+NetChan* GetNetChan() {
+    auto* engine = EngineClient::Get();
+    return engine->vtable->getNetChannelInfo(engine);
+}
+int NetChan::s_DataFlowOffset;
+unsigned int NetChan::__init_m_NetMessages() {
+    const auto& engine = GetCachedModuleInfo(0x65B679DEu);
+    const auto address = FindPattern(engine.textStart, engine.textSize,
+        netMessagesPattern, netMessagesMask,
+        static_cast<unsigned int>(sizeof(netMessagesPattern)), true);
+    return *reinterpret_cast<unsigned int*>(address + 2);
+}
+unsigned int NetChan::m_NetMessages = __init_m_NetMessages();
+netflow_t* NetChan::GetDataFlow(int flow) {
+    return reinterpret_cast<netflow_t*>(reinterpret_cast<char*>(this) + s_DataFlowOffset) + flow;
+}
+netframe_header_t* NetChan::GetIncomingFrame() {
+    return &GetDataFlow(1)->frames[incomingSequence & 127];
+}
+netframe_header_t* NetChan::GetOutgoingFrame() {
+    return &GetDataFlow(0)->frames[outgoingSequence & 127];
+}
+}

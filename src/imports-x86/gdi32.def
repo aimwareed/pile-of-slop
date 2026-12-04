@@ -1,0 +1,19 @@
+; Build with llvm-dlltool -m i386 -k -d gdi32.def -l gdi32.lib
+LIBRARY GDI32.dll
+EXPORTS
+    SetTextColor@8
+    RemoveFontMemResourceEx@4
+    CreateCompatibleDC@4
+    CreateFontA@56
+    DeleteDC@4
+    DeleteObject@4
+    GetGlyphOutlineW@28
+    GetTextExtentPoint32W@16
+    GetFontUnicodeRanges@8
+    SelectObject@8
+    SetBkColor@8
+    SetMapMode@8
+    SetTextAlign@8
+    CreateDIBSection@24
+    ExtTextOutW@32
+    AddFontMemResourceEx@16

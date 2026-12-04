@@ -1,0 +1,137 @@
+# Layout shared by the embedded Regular, SemiBold and Bold fonts.
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@baseGlyphs = [
+    .null nonmarkingreturn space exclam quotedbl numbersign dollar percent ampersand quotesingle
+    parenleft parenright asterisk plus comma hyphen period slash zero one two three four five six
+    seven eight nine colon semicolon less equal greater question at A B C D E F G H I J K L M N O
+    P Q R S T U V W X Y Z bracketleft backslash bracketright asciicircum underscore grave a b c d
+    e f g h i j k l m n o p q r s t u v w x y z braceleft bar braceright asciitilde uni00A0
+    exclamdown cent sterling currency yen brokenbar section dieresis copyright ordfeminine
+    guillemotleft logicalnot registered macron degree plusminus twosuperior threesuperior acute mu
+    paragraph periodcentered cedilla onesuperior ordmasculine guillemotright onequarter onehalf
+    threequarters questiondown Agrave Aacute Acircumflex Atilde Adieresis Aring AE Ccedilla Egrave
+    Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Eth Ntilde Ograve Oacute
+    Ocircumflex Otilde Odieresis multiply Oslash Ugrave Uacute Ucircumflex Udieresis Yacute Thorn
+    germandbls agrave aacute acircumflex atilde adieresis aring ae ccedilla egrave eacute
+    ecircumflex edieresis igrave iacute icircumflex idieresis eth ntilde ograve oacute ocircumflex
+    otilde odieresis divide oslash ugrave uacute ucircumflex udieresis yacute thorn ydieresis
+    Amacron amacron Abreve abreve Aogonek aogonek Cacute cacute Ccircumflex ccircumflex Cdotaccent
+    cdotaccent Ccaron ccaron Dcaron dcaron Dcroat dcroat Emacron emacron Ebreve ebreve Edotaccent
+    edotaccent Eogonek eogonek Ecaron ecaron Gcircumflex gcircumflex Gbreve gbreve Gdotaccent
+    gdotaccent Gcommaaccent gcommaaccent Hcircumflex hcircumflex Hbar hbar Itilde itilde Imacron
+    imacron Ibreve ibreve Iogonek iogonek Idotaccent dotlessi Jcircumflex jcircumflex Kcommaaccent
+    kcommaaccent Lacute lacute Lcommaaccent lcommaaccent Lcaron lcaron Lslash lslash Nacute nacute
+    Ncommaaccent ncommaaccent Ncaron ncaron Eng eng Omacron omacron Obreve obreve Ohungarumlaut
+    ohungarumlaut OE oe Racute racute Rcommaaccent rcommaaccent Rcaron rcaron Sacute sacute
+    Scircumflex scircumflex Scedilla scedilla Scaron scaron Tcedilla tcedilla Tcaron tcaron Tbar
+    tbar Utilde utilde Umacron umacron Ubreve ubreve Uring uring Uhungarumlaut uhungarumlaut
+    Uogonek uogonek Wcircumflex wcircumflex Ycircumflex ycircumflex Ydieresis Zacute zacute
+    Zdotaccent zdotaccent Zcaron zcaron florin Aringacute aringacute AEacute aeacute Oslashacute
+    oslashacute Scommaaccent scommaaccent Tcommaaccent tcommaaccent circumflex caron breve
+    dotaccent ring ogonek tilde hungarumlaut pi Wgrave wgrave Wacute wacute Wdieresis wdieresis
+    uni1EAB uni1EB0 uni1EC5 uni1ED7 Ygrave ygrave uni1EF8 uni1EF9 endash emdash quoteleft
+    quoteright quotesinglbase quotedblleft quotedblright quotedblbase dagger daggerdbl bullet
+    ellipsis perthousand guilsinglleft guilsinglright fraction zerosuperior foursuperior
+    fivesuperior sixsuperior sevensuperior eightsuperior ninesuperior zeroinferior oneinferior
+    twoinferior threeinferior fourinferior fiveinferior sixinferior seveninferior eightinferior
+    nineinferior Euro trademark Omega partialdiff Delta product summation minus radical infinity
+    integral approxequal notequal lessequal greaterequal lozenge dotlessj commaaccent CR DLE
+    zero.pnum one.pnum two.pnum three.pnum four.pnum five.pnum six.pnum seven.pnum eight.pnum
+    nine.pnum questiondown.cap endash.cap emdash.cap periodcentered.cap exclamdown.cap
+    parenleft.cap parenright.cap bracketleft.cap bracketright.cap braceleft.cap braceright.cap
+    grave.cap acute.cap circumflex.cap caron.cap tilde.cap dieresis.cap macron.cap breve.cap
+    ring.cap hungarumlaut.cap dotaccent.cap zero.numr one.numr two.numr three.numr four.numr
+    five.numr six.numr seven.numr eight.numr nine.numr zero.slash at.cap zero.dnom one.dnom
+    two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom hyphen.cap
+];
+
+table GDEF {
+    GlyphClassDef @baseGlyphs, , , ;
+} GDEF;
+
+feature locl {
+    sub Scedilla by Scommaaccent;
+    sub scedilla by scommaaccent;
+    sub Tcedilla by Tcommaaccent;
+    sub tcedilla by tcommaaccent;
+} locl;
+
+@digits = [
+    zero one two three four five six seven eight nine
+];
+@inferiorDigits = [
+    zeroinferior oneinferior twoinferior threeinferior fourinferior fiveinferior sixinferior
+    seveninferior eightinferior nineinferior
+];
+@proportionalDigits = [
+    zero.pnum one.pnum two.pnum three.pnum four.pnum five.pnum six.pnum seven.pnum eight.pnum
+    nine.pnum
+];
+@numeratorDigits = [
+    zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr
+    nine.numr
+];
+@denominatorDigits = [
+    zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom
+    nine.dnom
+];
+@superiorDigits = [
+    zerosuperior onesuperior twosuperior threesuperior foursuperior fivesuperior sixsuperior
+    sevensuperior eightsuperior ninesuperior
+];
+@denominatorPrefix = [
+    slash onequarter onehalf threequarters perthousand fraction zeroinferior oneinferior
+    twoinferior threeinferior fourinferior fiveinferior sixinferior seveninferior eightinferior
+    nineinferior
+];
+
+lookup LowerDenominator {
+    sub @superiorDigits by @inferiorDigits;
+} LowerDenominator;
+
+feature frac {
+    lookup RaiseDigits {
+        sub @digits by @superiorDigits;
+        sub @inferiorDigits by @superiorDigits;
+        sub @proportionalDigits by @superiorDigits;
+        sub @numeratorDigits by @superiorDigits;
+        sub @denominatorDigits by @superiorDigits;
+    } RaiseDigits;
+    sub @denominatorPrefix @superiorDigits' lookup LowerDenominator;
+    sub slash by fraction;
+} frac;
+
+feature case {
+    sub parenleft by parenleft.cap;
+    sub parenright by parenright.cap;
+    sub bracketleft by bracketleft.cap;
+    sub bracketright by bracketright.cap;
+    sub braceleft by braceleft.cap;
+    sub braceright by braceright.cap;
+    sub exclamdown by exclamdown.cap;
+    sub periodcentered by periodcentered.cap;
+    sub questiondown by questiondown.cap;
+    sub endash by endash.cap;
+    sub emdash by emdash.cap;
+} case;
+
+@capitalSpacing = [
+    A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Agrave Aacute Acircumflex Atilde Adieresis
+    Aring AE Ccedilla Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Eth
+    Ntilde Ograve Oacute Ocircumflex Otilde Odieresis Oslash Ugrave Uacute Ucircumflex Udieresis
+    Yacute Thorn Amacron Abreve Aogonek Cacute Ccircumflex Cdotaccent Ccaron Dcaron Dcroat Emacron
+    Ebreve Edotaccent Eogonek Ecaron Gcircumflex Gbreve Gdotaccent Gcommaaccent Hcircumflex Hbar
+    Itilde Imacron Ibreve Iogonek Idotaccent Jcircumflex Kcommaaccent Lacute Lcommaaccent Lcaron
+    Lslash Nacute Ncommaaccent Ncaron Eng Omacron Obreve Ohungarumlaut OE Racute Rcommaaccent
+    Rcaron Sacute Scircumflex Scedilla Scaron Tcaron Tbar Utilde Umacron Ubreve Uring
+    Uhungarumlaut Uogonek Wcircumflex Ycircumflex Ydieresis Zacute Zdotaccent Zcaron Aringacute
+    AEacute Oslashacute Scommaaccent Tcommaaccent Wgrave Wacute Wdieresis Ygrave endash.cap
+    emdash.cap periodcentered.cap parenleft.cap parenright.cap bracketleft.cap bracketright.cap
+    braceleft.cap braceright.cap at.cap
+];
+
+feature cpsp {
+    pos @capitalSpacing <5 0 10 0>;
+} cpsp;

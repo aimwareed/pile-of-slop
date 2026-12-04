@@ -1,0 +1,1805 @@
+# SemiBold kerning from the embedded Titillium Web font.
+include(TitilliumWeb-layout.fea);
+
+@exception_quotedbl = [
+    quotedbl quotesingle
+];
+@exception_comma = [
+    comma period quotesinglbase quotedblbase
+];
+@exception_hyphen = [
+    hyphen endash emdash
+];
+@exception_colon = [
+    colon semicolon
+];
+@exception_A = [
+    A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aringacute uni1EB0
+];
+@exception_C = [
+    C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron
+];
+@exception_D = [
+    D Eth Dcaron Dcroat
+];
+@exception_E = [
+    E AE Egrave Eacute Ecircumflex Edieresis Emacron Ebreve Edotaccent Ecaron OE AEacute
+];
+@exception_G = [
+    G Gcircumflex Gbreve Gdotaccent Gcommaaccent
+];
+@exception_H = [
+    H I M N Igrave Iacute Ntilde Hcircumflex Ibreve Idotaccent Nacute Ncommaaccent Ncaron Eng
+];
+@exception_K = [
+    K Kcommaaccent
+];
+@exception_L = [
+    L Lacute Lcommaaccent Lslash
+];
+@exception_O = [
+    O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Omacron Obreve Ohungarumlaut Oslashacute
+];
+@exception_R = [
+    R Racute Rcommaaccent Rcaron
+];
+@exception_S = [
+    S Sacute Scircumflex Scedilla Scaron Scommaaccent
+];
+@exception_T = [
+    T Tcaron Tbar Tcommaaccent
+];
+@exception_U = [
+    U Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek
+];
+@exception_W = [
+    W Wcircumflex Wgrave Wacute Wdieresis
+];
+@exception_Y = [
+    Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8
+];
+@exception_Z = [
+    Z Zacute Zdotaccent Zcaron
+];
+@exception_a = [
+    a agrave aacute acircumflex atilde adieresis aring amacron abreve aringacute uni1EAB
+];
+@exception_b = [
+    b p thorn
+];
+@exception_c = [
+    c ccedilla cacute ccircumflex cdotaccent ccaron
+];
+@exception_d = [
+    d i j igrave dcroat dotlessi
+];
+@exception_e = [
+    e ae egrave eacute ecircumflex edieresis emacron ebreve edotaccent eogonek ecaron oe aeacute
+    uni1EC5
+];
+@exception_g = [
+    g gcircumflex gbreve gdotaccent gcommaaccent
+];
+@exception_h = [
+    h m n ntilde hcircumflex hbar nacute ncommaaccent ncaron eng
+];
+@exception_k = [
+    k kcommaaccent
+];
+@exception_l = [
+    l lacute lcommaaccent lslash
+];
+@exception_o = [
+    o ograve oacute ocircumflex otilde odieresis oslash omacron obreve ohungarumlaut oslashacute
+    uni1ED7
+];
+@exception_q = [
+    q u ugrave uacute ucircumflex udieresis utilde umacron ubreve uring uhungarumlaut
+];
+@exception_r = [
+    r racute rcommaaccent rcaron
+];
+@exception_s = [
+    s sacute scircumflex scedilla scaron scommaaccent
+];
+@exception_t = [
+    t tbar tcommaaccent
+];
+@exception_w = [
+    w wcircumflex wgrave wacute wdieresis
+];
+@exception_y = [
+    y yacute ydieresis ycircumflex ygrave uni1EF9
+];
+@exception_z = [
+    z zacute zdotaccent zcaron
+];
+@exception_guillemotleft = [
+    guillemotleft guilsinglleft
+];
+@exception_guillemotright = [
+    guillemotright guilsinglright
+];
+@exception_dcaron = [
+    dcaron lcaron
+];
+@exception_quoteleft = [
+    quoteleft quotedblleft
+];
+@exception_endash.cap = [
+    endash.cap emdash.cap hyphen.cap
+];
+
+# Pair positioning classes.
+@left_A = [
+    A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute uni1EB0
+];
+@left_C = [
+    C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron
+];
+@left_D = [
+    D Eth Dcaron Dcroat
+];
+@left_E = [
+    E AE Egrave Eacute Ecircumflex Edieresis Emacron Ebreve Edotaccent Eogonek Ecaron OE AEacute
+];
+@left_G = [
+    G Gcircumflex Gbreve Gdotaccent Gcommaaccent
+];
+@left_H = [
+    H I M N Igrave Iacute Icircumflex Idieresis Ntilde Hcircumflex Hbar Itilde Imacron Ibreve
+    Iogonek Idotaccent Nacute Ncommaaccent Ncaron Eng
+];
+@left_J = [
+    J Jcircumflex
+];
+@left_K = [
+    K Kcommaaccent
+];
+@left_L = [
+    L Lacute Lcommaaccent Lcaron Lslash
+];
+@left_O = [
+    O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Omacron Obreve Ohungarumlaut Oslashacute
+];
+@left_R = [
+    R Racute Rcommaaccent Rcaron
+];
+@left_S = [
+    S Sacute Scircumflex Scedilla Scaron Scommaaccent
+];
+@left_T = [
+    T Tcaron Tbar Tcommaaccent
+];
+@left_U = [
+    U Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek
+];
+@left_W = [
+    W Wcircumflex Wgrave Wacute Wdieresis
+];
+@left_Y = [
+    Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8
+];
+@left_Z = [
+    Z Zacute Zdotaccent Zcaron
+];
+@left_a = [
+    a agrave aacute acircumflex atilde adieresis aring amacron abreve aogonek aringacute uni1EAB
+];
+@left_b = [
+    b p thorn
+];
+@left_c = [
+    c ccedilla cacute ccircumflex cdotaccent ccaron
+];
+@left_colon = [
+    colon semicolon
+];
+@left_d = [
+    d dcroat
+];
+@left_e = [
+    e ae egrave eacute ecircumflex edieresis emacron ebreve edotaccent eogonek ecaron oe aeacute
+    uni1EC5
+];
+@left_g = [
+    g gcircumflex gbreve gdotaccent gcommaaccent
+];
+@left_guillemotleft = [
+    guillemotleft guilsinglleft
+];
+@left_guillemotright = [
+    guillemotright guilsinglright
+];
+@left_hyphen = [
+    hyphen endash emdash
+];
+@left_endash.cap = [
+    endash.cap emdash.cap hyphen.cap
+];
+@left_i = [
+    i j igrave iacute icircumflex idieresis itilde imacron ibreve iogonek dotlessi jcircumflex
+];
+@left_k = [
+    k kcommaaccent
+];
+@left_l = [
+    l lacute lcommaaccent lslash
+];
+@left_dcaron = [
+    dcaron lcaron
+];
+@left_h = [
+    h m n ntilde hcircumflex hbar nacute ncommaaccent ncaron eng
+];
+@left_o = [
+    o ograve oacute ocircumflex otilde odieresis oslash omacron obreve ohungarumlaut oslashacute
+    uni1ED7
+];
+@left_comma = [
+    comma period quotesinglbase quotedblbase
+];
+@left_quoteleft = [
+    quoteleft quotedblleft
+];
+@left_quoteright = [
+    quoteright quotedblright
+];
+@left_quotedbl = [
+    quotedbl quotesingle
+];
+@left_r = [
+    r racute rcommaaccent rcaron
+];
+@left_s = [
+    s sacute scircumflex scedilla scaron scommaaccent
+];
+@left_t = [
+    t tbar tcommaaccent
+];
+@left_q = [
+    q u ugrave uacute ucircumflex udieresis utilde umacron ubreve uring uhungarumlaut uogonek
+];
+@left_w = [
+    w wcircumflex wgrave wacute wdieresis
+];
+@left_y = [
+    y yacute ydieresis ycircumflex ygrave uni1EF9
+];
+@left_z = [
+    z zacute zdotaccent zcaron
+];
+@right_C = [
+    C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron
+];
+@right_G = [
+    G O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Gcircumflex Gbreve Gdotaccent
+    Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute
+];
+@right_S = [
+    S Sacute Scircumflex Scedilla Scaron Scommaaccent
+];
+@right_T = [
+    T Tcaron Tbar Tcommaaccent
+];
+@right_U = [
+    U Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek
+];
+@right_W = [
+    W Wcircumflex Wgrave Wacute Wdieresis
+];
+@right_Y = [
+    Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8
+];
+@right_d = [
+    d q dcaron dcroat
+];
+@right_g = [
+    g gcircumflex gbreve gdotaccent gcommaaccent
+];
+@right_hyphen = [
+    hyphen endash emdash
+];
+@right_endash.cap = [
+    endash.cap emdash.cap hyphen.cap
+];
+@right_c = [
+    c e o ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis
+    oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron omacron
+    obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7
+];
+@right_quoteleft = [
+    quoteleft quotedblleft
+];
+@right_quoteright = [
+    quoteright quotedblright
+];
+@right_quotedbl = [
+    quotedbl quotesingle
+];
+@right_t = [
+    t tcaron tbar tcommaaccent
+];
+@right_w = [
+    w wcircumflex wgrave wacute wdieresis
+];
+@right_y = [
+    y yacute ydieresis ycircumflex ygrave uni1EF9
+];
+@right_guillemotleft = [
+    guillemotleft guilsinglleft
+];
+@right_u = [
+    u ugrave uacute ucircumflex udieresis utilde umacron ubreve uring uhungarumlaut uogonek
+];
+@right_A = [
+    A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute
+    uni1EB0
+];
+@right_J = [
+    J Jcircumflex
+];
+@right_Z = [
+    Z Zacute Zdotaccent Zcaron
+];
+@right_comma = [
+    comma period quotesinglbase quotedblbase ellipsis
+];
+@right_a = [
+    a agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek aringacute
+    aeacute uni1EAB
+];
+@right_m = [
+    m n p r ntilde nacute ncommaaccent ncaron eng racute rcommaaccent rcaron
+];
+@right_guillemotright = [
+    guillemotright guilsinglright
+];
+@right_b = [
+    b thorn
+];
+@right_colon = [
+    colon semicolon
+];
+@right_s = [
+    s sacute scircumflex scedilla scaron scommaaccent
+];
+@right_z = [
+    z zacute zdotaccent zcaron
+];
+@right_B = [
+    B D E F H I K L M N P R Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex
+    Idieresis Eth Ntilde Thorn Dcaron Dcroat Emacron Ebreve Edotaccent Eogonek Ecaron Hcircumflex
+    Hbar Itilde Imacron Ibreve Iogonek Idotaccent Kcommaaccent Lacute Lcommaaccent Lcaron Lslash
+    Nacute Ncommaaccent Ncaron Eng Racute Rcommaaccent Rcaron
+];
+@right_h = [
+    h k germandbls hcircumflex hbar kcommaaccent
+];
+@right_i = [
+    i j igrave iacute icircumflex idieresis itilde imacron ibreve iogonek dotlessi jcircumflex
+];
+@right_l = [
+    l lacute lcommaaccent lcaron lslash
+];
+
+feature kern {
+    # Glyph-pair exceptions take precedence over class pairs.
+    enum pos @exception_quotedbl ampersand -24;
+    enum pos @exception_quotedbl slash -63;
+    enum pos @exception_quotedbl [at eth] -11;
+    enum pos @exception_quotedbl AE -45;
+    enum pos @exception_quotedbl igrave 23;
+    enum pos @exception_quotedbl icircumflex 9;
+    enum pos @exception_quotedbl idieresis 13;
+    enum pos @exception_quotedbl itilde 6;
+    enum pos @exception_quotedbl [zero.pnum six.pnum] -20;
+    enum pos @exception_quotedbl four.pnum -40;
+    enum pos @exception_quotedbl [eight.pnum nine.pnum] -4;
+    enum pos ampersand [quotedbl quotesingle] -43;
+    enum pos ampersand [C G O Q U t Ccedilla Ograve Oacute Ocircumflex Otilde Odieresis Oslash Ugrave Uacute Ucircumflex Udieresis Cacute Ccircumflex Cdotaccent Ccaron Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE tcaron tbar Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek Oslashacute tcommaaccent] -3;
+    enum pos ampersand [T Tcaron Tbar Tcommaaccent] -37;
+    pos ampersand V -27;
+    enum pos ampersand [W Wcircumflex Wgrave Wacute Wdieresis] -16;
+    enum pos ampersand [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -50;
+    enum pos ampersand [v y yacute ydieresis ycircumflex ygrave uni1EF9] -5;
+    enum pos ampersand [w wcircumflex wgrave wacute wdieresis] -4;
+    enum pos ampersand [quoteright quotedblright] -40;
+    enum pos parenleft [C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -13;
+    enum pos parenleft [G O Q u Ograve Oacute Ocircumflex Otilde Odieresis Oslash ugrave uacute ucircumflex udieresis Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE utilde umacron ubreve uring uhungarumlaut uogonek Oslashacute four.pnum] -14;
+    enum pos parenleft [a agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek aringacute aeacute uni1EAB nine.pnum] -9;
+    enum pos parenleft [c e o ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7 zero.pnum six.pnum] -19;
+    enum pos parenleft [d q dcaron dcroat] -18;
+    enum pos parenleft [f s v y yacute ydieresis sacute scircumflex scedilla scaron ycircumflex scommaaccent ygrave uni1EF9] -7;
+    enum pos parenleft [j jcircumflex] 16;
+    enum pos parenleft [m n p r eth ntilde nacute ncommaaccent ncaron eng racute rcommaaccent rcaron seven.pnum] -8;
+    enum pos parenleft [w wcircumflex wgrave wacute wdieresis] -10;
+    pos parenleft braceleft -12;
+    pos parenleft igrave 21;
+    pos parenleft idieresis 28;
+    pos parenleft itilde 7;
+    pos parenleft ibreve 22;
+    pos parenleft one.pnum -21;
+    pos parenleft eight.pnum -16;
+    enum pos parenright [bracketright braceright] -4;
+    enum pos asterisk [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -33;
+    enum pos asterisk [J eth Jcircumflex] -15;
+    enum pos asterisk [T Tcaron Tbar Tcommaaccent] 7;
+    enum pos asterisk [Z Zacute Zdotaccent Zcaron] -5;
+    enum pos asterisk [c e o ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7] -16;
+    enum pos asterisk [d q dcaron dcroat] -19;
+    enum pos asterisk [g gcircumflex gbreve gdotaccent gcommaaccent] -14;
+    enum pos asterisk [s sacute scircumflex scedilla scaron scommaaccent] -11;
+    pos asterisk AE -41;
+    enum pos asterisk [igrave itilde] 18;
+    pos asterisk icircumflex 39;
+    pos asterisk idieresis 30;
+    pos asterisk jcircumflex 34;
+    pos asterisk tcaron 13;
+    pos asterisk tbar 14;
+    pos asterisk uni1EF9 17;
+    enum pos @exception_comma V -45;
+    enum pos @exception_comma f -10;
+    enum pos @exception_comma v -28;
+    enum pos @exception_comma one.pnum -52;
+    enum pos @exception_comma seven.pnum -20;
+    enum pos @exception_hyphen [V two.pnum] -27;
+    enum pos @exception_hyphen X -35;
+    enum pos @exception_hyphen [f v] -11;
+    enum pos @exception_hyphen x -26;
+    enum pos @exception_hyphen AE -13;
+    enum pos @exception_hyphen one.pnum -5;
+    enum pos @exception_hyphen three.pnum -18;
+    enum pos @exception_hyphen four.pnum -4;
+    enum pos @exception_hyphen seven.pnum -29;
+    pos slash slash -292;
+    enum pos slash [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -40;
+    enum pos slash [C w Ccedilla Cacute Ccircumflex Cdotaccent Ccaron wcircumflex wgrave wacute wdieresis] -9;
+    enum pos slash [G O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute] -11;
+    enum pos slash [J Jcircumflex] -16;
+    enum pos slash [a agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek aringacute aeacute uni1EAB] -25;
+    enum pos slash [c d e o q ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron dcaron dcroat emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7 zero.pnum six.pnum] -35;
+    enum pos slash [g gcircumflex gbreve gdotaccent gcommaaccent] -33;
+    enum pos slash [m n p r ntilde nacute ncommaaccent ncaron eng racute rcommaaccent rcaron] -21;
+    enum pos slash [s sacute scircumflex scedilla scaron scommaaccent] -28;
+    enum pos slash [u ugrave uacute ucircumflex udieresis utilde umacron ubreve uring uhungarumlaut uogonek] -19;
+    enum pos slash [v y yacute ydieresis ycircumflex ygrave uni1EF9] -10;
+    enum pos slash [z zacute zdotaccent zcaron] -13;
+    pos slash AE -47;
+    pos slash igrave 42;
+    pos slash idieresis 36;
+    enum pos slash [eth two.pnum] -12;
+    pos slash itilde 32;
+    pos slash imacron 14;
+    pos slash ibreve 20;
+    enum pos slash [one.pnum five.pnum] -23;
+    pos slash three.pnum -14;
+    pos slash four.pnum -49;
+    pos slash eight.pnum -31;
+    pos slash nine.pnum -27;
+    enum pos @exception_colon V -12;
+    enum pos at [J V AE Jcircumflex] -3;
+    enum pos at [T Tcaron Tbar Tcommaaccent] -7;
+    enum pos at [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -27;
+    enum pos @exception_A asterisk -31;
+    enum pos @exception_A question -19;
+    enum pos @exception_A V -28;
+    enum pos @exception_A backslash -44;
+    enum pos @exception_A bracketright -10;
+    enum pos @exception_A [f bracketright.cap] -8;
+    enum pos @exception_A v -16;
+    enum pos @exception_A braceright -9;
+    enum pos @exception_A registered -21;
+    enum pos @exception_A eth -5;
+    enum pos @exception_A trademark -35;
+    enum pos @exception_A braceright.cap -6;
+    enum pos @exception_A at.cap -3;
+    pos B question -3;
+    enum pos B [A braceright Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0 braceright.cap] -9;
+    enum pos B [J T Jcircumflex Tcaron Tbar Tcommaaccent] -7;
+    pos B V -10;
+    enum pos B [X backslash AE] -12;
+    enum pos B [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -23;
+    pos B bracketright -19;
+    enum pos B [g gcircumflex gbreve gdotaccent gcommaaccent] -8;
+    pos B bracketright.cap -20;
+    enum pos @exception_C [f registered] -5;
+    enum pos @exception_C v -10;
+    enum pos @exception_C igrave 39;
+    enum pos @exception_C icircumflex 21;
+    enum pos @exception_C [idieresis itilde] 26;
+    enum pos @exception_C eth -7;
+    enum pos @exception_C imacron 4;
+    enum pos @exception_C ibreve 12;
+    enum pos @exception_C jcircumflex 16;
+    enum pos @exception_D parenright -12;
+    enum pos @exception_D [slash V] -11;
+    enum pos @exception_D question -4;
+    enum pos @exception_D [X braceright.cap] -19;
+    enum pos @exception_D [backslash parenright.cap] -13;
+    enum pos @exception_D bracketright -23;
+    enum pos @exception_D braceright -18;
+    enum pos @exception_D AE -15;
+    enum pos @exception_D bracketright.cap -25;
+    enum pos @exception_E v -5;
+    enum pos @exception_E igrave 39;
+    enum pos @exception_E icircumflex 21;
+    enum pos @exception_E idieresis 24;
+    enum pos @exception_E eth -7;
+    enum pos @exception_E itilde 23;
+    enum pos @exception_E imacron 3;
+    enum pos @exception_E ibreve 8;
+    enum pos @exception_E jcircumflex 16;
+    enum pos F [comma period quotesinglbase quotedblbase ellipsis] -59;
+    enum pos F [hyphen endash emdash endash.cap emdash.cap hyphen.cap] -7;
+    pos F slash -35;
+    enum pos F [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -26;
+    enum pos F [C G O Q S Ccedilla Ograve Oacute Ocircumflex Otilde Odieresis Oslash Cacute Ccircumflex Cdotaccent Ccaron Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Sacute Scircumflex Scedilla Scaron Oslashacute Scommaaccent] -4;
+    enum pos F [J x z Jcircumflex zacute zdotaccent zcaron] -14;
+    enum pos F [a agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek aringacute aeacute uni1EAB] -24;
+    enum pos F [c e o s ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe sacute scircumflex scedilla scaron oslashacute scommaaccent uni1EC5 uni1ED7] -17;
+    enum pos F [d m n p q r ntilde dcaron dcroat dotlessi nacute ncommaaccent ncaron eng racute rcommaaccent rcaron] -19;
+    pos F f -6;
+    enum pos F [g gcircumflex gbreve gdotaccent gcommaaccent] -21;
+    enum pos F [t tcaron tbar tcommaaccent] -3;
+    enum pos F [u ugrave uacute ucircumflex udieresis utilde umacron ubreve uring uhungarumlaut uogonek] -15;
+    pos F v -5;
+    enum pos F [w y yacute ydieresis wcircumflex ycircumflex wgrave wacute wdieresis ygrave uni1EF9] -9;
+    pos F AE -37;
+    pos F igrave 57;
+    pos F icircumflex 34;
+    pos F idieresis 40;
+    pos F eth -16;
+    pos F itilde 41;
+    pos F imacron 19;
+    pos F ibreve 26;
+    pos F jcircumflex 29;
+    enum pos @exception_G V -9;
+    enum pos @exception_G backslash -7;
+    enum pos @exception_G [f v] -6;
+    enum pos @exception_G igrave 21;
+    enum pos @exception_G icircumflex 7;
+    enum pos @exception_G idieresis 11;
+    enum pos @exception_G bracketright.cap -5;
+    enum pos @exception_G braceright.cap -4;
+    enum pos @exception_H [f bracketright.cap braceright.cap] -4;
+    enum pos @exception_H igrave 6;
+    enum pos @exception_H eth -6;
+    pos J f -4;
+    pos J igrave 8;
+    pos J eth -5;
+    enum pos @exception_K f -8;
+    enum pos @exception_K v -20;
+    enum pos @exception_K registered -5;
+    enum pos @exception_K igrave 48;
+    enum pos @exception_K icircumflex 4;
+    enum pos @exception_K idieresis 41;
+    enum pos @exception_K eth -11;
+    enum pos @exception_K itilde 33;
+    enum pos @exception_K imacron 15;
+    enum pos @exception_K ibreve 27;
+    enum pos @exception_L asterisk -81;
+    enum pos @exception_L [question bracketright f] -6;
+    enum pos @exception_L V -57;
+    enum pos @exception_L [backslash registered] -71;
+    enum pos @exception_L v -38;
+    enum pos @exception_L braceright -5;
+    enum pos @exception_L periodcentered -24;
+    enum pos @exception_L trademark -82;
+    enum pos @exception_L periodcentered.cap -73;
+    enum pos @exception_L bracketright.cap -4;
+    enum pos @exception_O [parenright slash] -10;
+    enum pos @exception_O question -3;
+    enum pos @exception_O V -11;
+    enum pos @exception_O X -18;
+    enum pos @exception_O [backslash AE] -14;
+    enum pos @exception_O [bracketright bracketright.cap] -24;
+    enum pos @exception_O braceright -17;
+    enum pos @exception_O parenright.cap -13;
+    enum pos @exception_O braceright.cap -19;
+    enum pos P [parenright V] -7;
+    enum pos P [comma period quotesinglbase quotedblbase ellipsis] -70;
+    enum pos P [hyphen guillemotleft endash emdash guilsinglleft] -4;
+    pos P slash -37;
+    enum pos P [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -24;
+    enum pos P [J Jcircumflex] -16;
+    enum pos P [X bracketright] -17;
+    enum pos P [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -20;
+    enum pos P [Z Zacute Zdotaccent Zcaron] -3;
+    pos P backslash -9;
+    enum pos P [a agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek aringacute aeacute uni1EAB] -5;
+    pos P braceright -15;
+    pos P AE -30;
+    enum pos P [igrave jcircumflex] 8;
+    pos P icircumflex 12;
+    pos P idieresis 6;
+    pos P eth -14;
+    pos P parenright.cap -10;
+    pos P bracketright.cap -26;
+    pos P braceright.cap -18;
+    enum pos @exception_R V -10;
+    enum pos @exception_R X -4;
+    enum pos @exception_R backslash -11;
+    enum pos @exception_R bracketright -8;
+    enum pos @exception_R [braceright bracketright.cap] -7;
+    enum pos @exception_R AE -9;
+    enum pos @exception_R eth -13;
+    enum pos @exception_R braceright.cap -5;
+    enum pos @exception_S [V x] -9;
+    enum pos @exception_S X -5;
+    enum pos @exception_S [f v] -8;
+    enum pos @exception_S AE -11;
+    enum pos @exception_S igrave 24;
+    enum pos @exception_S icircumflex 6;
+    enum pos @exception_S idieresis 15;
+    enum pos @exception_S itilde 7;
+    enum pos @exception_S bracketright.cap -4;
+    enum pos @exception_S braceright.cap -3;
+    enum pos @exception_T [ampersand f] -15;
+    enum pos @exception_T slash -50;
+    enum pos @exception_T at -20;
+    enum pos @exception_T v -57;
+    enum pos @exception_T [x ccircumflex ohungarumlaut] -59;
+    enum pos @exception_T registered -4;
+    enum pos @exception_T [AE racute] -51;
+    enum pos @exception_T atilde -54;
+    enum pos @exception_T [adieresis utilde ubreve] -66;
+    enum pos @exception_T igrave 69;
+    enum pos @exception_T icircumflex 41;
+    enum pos @exception_T idieresis 51;
+    enum pos @exception_T eth -25;
+    enum pos @exception_T gbreve -83;
+    enum pos @exception_T itilde 52;
+    enum pos @exception_T imacron 30;
+    enum pos @exception_T ibreve 37;
+    enum pos @exception_T dotlessi -67;
+    enum pos @exception_T jcircumflex 36;
+    enum pos @exception_T rcaron -42;
+    enum pos @exception_T scircumflex -68;
+    enum pos @exception_T uni1EAB -63;
+    enum pos @exception_T uni1EF9 -55;
+    enum pos @exception_T at.cap -12;
+    enum pos @exception_U slash -12;
+    enum pos @exception_U f -4;
+    enum pos @exception_U AE -8;
+    enum pos @exception_U igrave 10;
+    enum pos @exception_U eth -6;
+    enum pos @exception_U [bracketright.cap braceright.cap] -5;
+    pos V ampersand -16;
+    enum pos V [comma period quotesinglbase quotedblbase ellipsis] -45;
+    enum pos V [hyphen endash emdash] -27;
+    pos V slash -41;
+    enum pos V [colon semicolon at.cap] -12;
+    enum pos V [at z zacute zdotaccent zcaron] -13;
+    enum pos V [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -28;
+    enum pos V [C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -10;
+    enum pos V [G O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute] -11;
+    enum pos V [J Jcircumflex] -18;
+    enum pos V [S Sacute Scircumflex Scedilla Scaron Scommaaccent] -8;
+    enum pos V [a agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek aringacute aeacute uni1EAB] -25;
+    enum pos V [c d e o q ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron dcaron dcroat emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7] -30;
+    enum pos V [f bracketright.cap braceright.cap] -5;
+    enum pos V [g gcircumflex gbreve gdotaccent gcommaaccent] -33;
+    enum pos V [m n p r s eth ntilde dotlessi nacute ncommaaccent ncaron eng rcommaaccent sacute scircumflex scedilla scaron scommaaccent] -23;
+    enum pos V [u ugrave uacute ucircumflex udieresis utilde umacron ubreve uring uhungarumlaut uogonek] -20;
+    enum pos V [v x y yacute ydieresis ycircumflex ygrave uni1EF9] -7;
+    enum pos V [w wcircumflex wgrave wacute wdieresis] -9;
+    enum pos V [guillemotleft guilsinglleft] -26;
+    pos V registered -3;
+    enum pos V [guillemotright guilsinglright] -15;
+    pos V AE -32;
+    pos V igrave 56;
+    enum pos V [icircumflex imacron] 22;
+    pos V idieresis 45;
+    pos V itilde 41;
+    pos V ibreve 31;
+    pos V jcircumflex 20;
+    pos V racute -22;
+    pos V rcaron -21;
+    enum pos V [endash.cap emdash.cap hyphen.cap] -24;
+    enum pos @exception_W ampersand -3;
+    enum pos @exception_W slash -28;
+    enum pos @exception_W AE -25;
+    enum pos @exception_W igrave 51;
+    enum pos @exception_W icircumflex 22;
+    enum pos @exception_W idieresis 39;
+    enum pos @exception_W eth -15;
+    enum pos @exception_W itilde 37;
+    enum pos @exception_W imacron 18;
+    enum pos @exception_W ibreve 26;
+    enum pos @exception_W dotlessi -14;
+    enum pos @exception_W jcircumflex 20;
+    enum pos @exception_W [bracketright.cap braceright.cap] -4;
+    enum pos X [hyphen endash emdash] -35;
+    enum pos X [C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -17;
+    enum pos X [G O Q g u Ograve Oacute Ocircumflex Otilde Odieresis Oslash ugrave uacute ucircumflex udieresis Gcircumflex gcircumflex Gbreve gbreve Gdotaccent gdotaccent Gcommaaccent gcommaaccent Omacron Obreve Ohungarumlaut OE utilde umacron ubreve uring uhungarumlaut uogonek Oslashacute] -18;
+    enum pos X [a m n p r registered agrave aacute acircumflex atilde adieresis aring ae ntilde amacron abreve aogonek nacute ncommaaccent ncaron eng racute rcommaaccent rcaron aringacute aeacute uni1EAB] -4;
+    enum pos X [c e o v ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7] -24;
+    enum pos X [d q dcaron dcroat] -19;
+    pos X f -7;
+    enum pos X [t tcaron tbar tcommaaccent] -10;
+    enum pos X [w y yacute ydieresis wcircumflex ycircumflex wgrave wacute wdieresis ygrave uni1EF9] -25;
+    enum pos X [guillemotleft guilsinglleft] -20;
+    pos X igrave 56;
+    pos X icircumflex 10;
+    pos X idieresis 51;
+    pos X eth -15;
+    pos X itilde 40;
+    pos X imacron 26;
+    pos X ibreve 37;
+    pos X jcircumflex 5;
+    enum pos X [endash.cap emdash.cap hyphen.cap] -41;
+    enum pos @exception_Y [ampersand eth rcaron at.cap] -32;
+    enum pos @exception_Y asterisk 4;
+    enum pos @exception_Y slash -65;
+    enum pos @exception_Y [at v] -36;
+    enum pos @exception_Y f -21;
+    enum pos @exception_Y x -37;
+    enum pos @exception_Y registered -20;
+    enum pos @exception_Y AE -56;
+    enum pos @exception_Y germandbls -10;
+    enum pos @exception_Y atilde -42;
+    enum pos @exception_Y adieresis -49;
+    enum pos @exception_Y edieresis -64;
+    enum pos @exception_Y igrave 63;
+    enum pos @exception_Y icircumflex 16;
+    enum pos @exception_Y idieresis 59;
+    enum pos @exception_Y ydieresis -28;
+    enum pos @exception_Y abreve -59;
+    enum pos @exception_Y itilde 47;
+    enum pos @exception_Y imacron 34;
+    enum pos @exception_Y ibreve 45;
+    enum pos @exception_Y dotlessi -60;
+    enum pos @exception_Y jcircumflex 11;
+    enum pos @exception_Y [lslash bracketright.cap] -6;
+    enum pos @exception_Y ohungarumlaut -54;
+    enum pos @exception_Y racute -38;
+    enum pos @exception_Y ygrave -31;
+    enum pos @exception_Y uni1EF9 -26;
+    enum pos @exception_Y braceright.cap -5;
+    enum pos @exception_Z f -5;
+    enum pos @exception_Z v -9;
+    enum pos @exception_Z registered -3;
+    enum pos @exception_Z igrave 40;
+    enum pos @exception_Z [icircumflex itilde] 23;
+    enum pos @exception_Z idieresis 22;
+    enum pos @exception_Z eth -8;
+    enum pos @exception_Z imacron 4;
+    enum pos @exception_Z ibreve 5;
+    enum pos @exception_Z jcircumflex 18;
+    pos bracketleft parenleft -4;
+    enum pos bracketleft [A Agrave Aacute Acircumflex Atilde Adieresis Aring AE Amacron Abreve Aogonek Aringacute AEacute uni1EB0 two.pnum three.pnum] -10;
+    enum pos bracketleft [C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -20;
+    enum pos bracketleft [G O Q y Ograve Oacute Ocircumflex Otilde Odieresis Oslash yacute ydieresis Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE ycircumflex Oslashacute ygrave uni1EF9] -24;
+    enum pos bracketleft [S Sacute Scircumflex Scedilla Scaron Scommaaccent] -5;
+    enum pos bracketleft [a agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek aringacute aeacute uni1EAB seven.pnum] -23;
+    enum pos bracketleft [c e o ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7 six.pnum] -32;
+    enum pos bracketleft [d q dcaron dcroat zero.pnum] -31;
+    enum pos bracketleft [f eth] -12;
+    enum pos bracketleft [j jcircumflex] 7;
+    enum pos bracketleft [m n p r s ntilde nacute ncommaaccent ncaron eng racute rcommaaccent rcaron sacute scircumflex scedilla scaron scommaaccent five.pnum nine.pnum] -11;
+    enum pos bracketleft [t tcaron tbar tcommaaccent] -17;
+    enum pos bracketleft [u w ugrave uacute ucircumflex udieresis utilde umacron ubreve uring uhungarumlaut uogonek wcircumflex wgrave wacute wdieresis] -26;
+    enum pos bracketleft [v four.pnum] -25;
+    pos bracketleft x -8;
+    enum pos bracketleft [z zacute zdotaccent zcaron] -9;
+    pos bracketleft braceleft -19;
+    pos bracketleft igrave 44;
+    pos bracketleft idieresis 28;
+    pos bracketleft itilde 21;
+    pos bracketleft ibreve 25;
+    pos bracketleft one.pnum -35;
+    pos bracketleft eight.pnum -27;
+    enum pos backslash [quotedbl quotesingle] -71;
+    enum pos backslash [C t Ccedilla Cacute Ccircumflex Cdotaccent Ccaron tcaron tbar tcommaaccent] -14;
+    enum pos backslash [G O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute] -15;
+    enum pos backslash [S c e o ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe Sacute Scircumflex Scedilla Scaron oslashacute Scommaaccent uni1EC5 uni1ED7] -7;
+    enum pos backslash [T Tcaron Tbar Tcommaaccent] -56;
+    enum pos backslash [U Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek] -16;
+    pos backslash V -45;
+    enum pos backslash [W Wcircumflex Wgrave Wacute Wdieresis] -32;
+    enum pos backslash [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -70;
+    pos backslash f -9;
+    pos backslash v -22;
+    enum pos backslash [w wcircumflex wgrave wacute wdieresis] -18;
+    enum pos backslash [y yacute ydieresis ycircumflex ygrave uni1EF9] -23;
+    enum pos backslash [quoteright quotedblright] -68;
+    pos backslash one.pnum -28;
+    pos backslash seven.pnum -8;
+    enum pos @exception_a asterisk -6;
+    enum pos @exception_a [question trademark] -14;
+    enum pos @exception_a V -27;
+    enum pos @exception_a backslash -40;
+    enum pos @exception_a [bracketright v] -5;
+    enum pos @exception_a braceright -4;
+    enum pos @exception_b parenright -18;
+    enum pos @exception_b asterisk -8;
+    enum pos @exception_b question -20;
+    enum pos @exception_b V -29;
+    enum pos @exception_b X -21;
+    enum pos @exception_b backslash -38;
+    enum pos @exception_b bracketright -31;
+    enum pos @exception_b [v AE] -7;
+    enum pos @exception_b x -10;
+    enum pos @exception_b braceright -25;
+    enum pos @exception_b trademark -16;
+    enum pos @exception_c question -4;
+    enum pos @exception_c V -12;
+    enum pos @exception_c backslash -18;
+    enum pos @exception_c bracketright -8;
+    enum pos @exception_c braceright -7;
+    enum pos @exception_c eth -9;
+    enum pos @exception_d igrave 13;
+    enum pos @exception_d idieresis 6;
+    enum pos @exception_e parenright -9;
+    enum pos @exception_e question -15;
+    enum pos @exception_e V -28;
+    enum pos @exception_e X -4;
+    enum pos @exception_e backslash -36;
+    enum pos @exception_e bracketright -11;
+    enum pos @exception_e v -7;
+    enum pos @exception_e braceright -18;
+    enum pos @exception_e AE -5;
+    enum pos @exception_e trademark -13;
+    enum pos f [ampersand d q dcaron dcroat] -4;
+    enum pos f [comma period quotesinglbase quotedblbase ellipsis] -37;
+    enum pos f [hyphen endash emdash] -36;
+    enum pos f [slash eth] -26;
+    enum pos f [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -23;
+    enum pos f [J Jcircumflex] -15;
+    enum pos f [T Tcaron Tbar Tcommaaccent] -13;
+    enum pos f [X c e o ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7] -6;
+    enum pos f [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] 3;
+    enum pos f [Z Zacute Zdotaccent Zcaron] -5;
+    enum pos f [guillemotleft AE guilsinglleft] -28;
+    enum pos f [guillemotright guilsinglright] -9;
+    pos f igrave 72;
+    pos f icircumflex 33;
+    pos f idieresis 44;
+    pos f itilde 42;
+    pos f imacron 18;
+    pos f ibreve 47;
+    pos f jcircumflex 27;
+    enum pos @exception_g V -4;
+    enum pos @exception_g backslash -11;
+    enum pos @exception_g [j jcircumflex] 22;
+    enum pos @exception_g eth -6;
+    enum pos @exception_h parenright -8;
+    enum pos @exception_h asterisk -6;
+    enum pos @exception_h question -17;
+    enum pos @exception_h V -28;
+    enum pos @exception_h backslash -38;
+    enum pos @exception_h bracketright -11;
+    enum pos @exception_h v -5;
+    enum pos @exception_h braceright -10;
+    enum pos @exception_h trademark -15;
+    enum pos @exception_k question -3;
+    enum pos @exception_k V -8;
+    enum pos @exception_k backslash -13;
+    enum pos @exception_k bracketright -7;
+    enum pos @exception_k braceright -6;
+    enum pos @exception_k eth -14;
+    enum pos @exception_l periodcentered -60;
+    enum pos @exception_l igrave 9;
+    enum pos @exception_o [parenright question] -19;
+    enum pos @exception_o asterisk -6;
+    enum pos @exception_o V -30;
+    enum pos @exception_o X -24;
+    enum pos @exception_o backslash -39;
+    enum pos @exception_o bracketright -32;
+    enum pos @exception_o v -8;
+    enum pos @exception_o x -11;
+    enum pos @exception_o braceright -25;
+    enum pos @exception_o AE -7;
+    enum pos @exception_o trademark -15;
+    enum pos @exception_q parenright -8;
+    enum pos @exception_q question -5;
+    enum pos @exception_q V -23;
+    enum pos @exception_q X -4;
+    enum pos @exception_q backslash -26;
+    enum pos @exception_q bracketright -11;
+    enum pos @exception_q [braceright trademark] -10;
+    enum pos @exception_r ampersand -4;
+    enum pos @exception_r parenright -7;
+    enum pos @exception_r slash -33;
+    enum pos @exception_r [X eth] -28;
+    enum pos @exception_r backslash -8;
+    enum pos @exception_r bracketright -23;
+    enum pos @exception_r braceright -17;
+    enum pos @exception_r AE -36;
+    enum pos @exception_s parenright -10;
+    enum pos @exception_s [question AE] -5;
+    enum pos @exception_s V -20;
+    enum pos @exception_s [X v] -6;
+    enum pos @exception_s backslash -26;
+    enum pos @exception_s bracketright -24;
+    enum pos @exception_s braceright -19;
+    enum pos @exception_s trademark -11;
+    enum pos @exception_t [V braceright] -4;
+    enum pos @exception_t backslash -13;
+    enum pos @exception_t bracketright -5;
+    enum pos v [parenright c e g o ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron emacron ebreve edotaccent eogonek ecaron gcircumflex gbreve gdotaccent gcommaaccent omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7] -8;
+    enum pos v [comma period quotesinglbase quotedblbase ellipsis] -28;
+    enum pos v [hyphen Z guillemotleft Zacute Zdotaccent Zcaron endash emdash guilsinglleft] -11;
+    enum pos v [slash braceright AE] -19;
+    pos v question -4;
+    enum pos v [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -16;
+    enum pos v [J Jcircumflex] -18;
+    enum pos v [T Tcaron Tbar Tcommaaccent] -58;
+    enum pos v [V a d q agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek dcaron dcroat aringacute aeacute uni1EAB] -7;
+    pos v X -24;
+    enum pos v [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -36;
+    pos v backslash -13;
+    pos v bracketright -25;
+    enum pos v [s sacute scircumflex scedilla scaron scommaaccent] -6;
+    pos v eth -12;
+    enum pos @exception_w parenright -10;
+    enum pos @exception_w slash -15;
+    enum pos @exception_w question -4;
+    enum pos @exception_w V -9;
+    enum pos @exception_w X -24;
+    enum pos @exception_w backslash -13;
+    enum pos @exception_w bracketright -26;
+    enum pos @exception_w braceright -21;
+    enum pos @exception_w AE -16;
+    enum pos @exception_w eth -8;
+    enum pos x [hyphen endash emdash] -27;
+    enum pos x [T Tcaron Tbar Tcommaaccent] -58;
+    pos x V -6;
+    enum pos x [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -35;
+    enum pos x [backslash c d e o q ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron dcaron dcroat emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7] -11;
+    pos x bracketright -8;
+    enum pos x [g gcircumflex gbreve gdotaccent gcommaaccent] -9;
+    pos x braceright -7;
+    enum pos x [guillemotleft guilsinglleft] -23;
+    pos x eth -17;
+    enum pos @exception_y slash -20;
+    enum pos @exception_y question -4;
+    enum pos @exception_y V -7;
+    enum pos @exception_y X -24;
+    enum pos @exception_y [backslash eth] -13;
+    enum pos @exception_y bracketright -23;
+    enum pos @exception_y braceright -17;
+    enum pos @exception_y AE -19;
+    enum pos @exception_z question -4;
+    enum pos @exception_z V -13;
+    enum pos @exception_z backslash -19;
+    enum pos @exception_z bracketright -9;
+    enum pos @exception_z braceright -8;
+    enum pos @exception_z eth -6;
+    enum pos braceleft [parenleft eth] -4;
+    enum pos braceleft [A Agrave Aacute Acircumflex Atilde Adieresis Aring AE Amacron Abreve Aogonek Aringacute AEacute uni1EB0 two.pnum three.pnum] -9;
+    enum pos braceleft [C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -17;
+    enum pos braceleft [G O Q a Ograve Oacute Ocircumflex Otilde Odieresis Oslash agrave aacute acircumflex atilde adieresis aring ae amacron abreve aogonek Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE aringacute aeacute Oslashacute uni1EAB] -19;
+    enum pos braceleft [S f Sacute Scircumflex Scedilla Scaron Scommaaccent] -5;
+    enum pos braceleft [c d e o q ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron dcaron dcroat emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7 zero.pnum] -25;
+    enum pos braceleft [j jcircumflex] 16;
+    enum pos braceleft [m n p r s ntilde nacute ncommaaccent ncaron eng racute rcommaaccent rcaron sacute scircumflex scedilla scaron scommaaccent five.pnum nine.pnum] -10;
+    enum pos braceleft [t z tcaron tbar zacute zdotaccent zcaron tcommaaccent] -8;
+    enum pos braceleft [u ugrave uacute ucircumflex udieresis utilde umacron ubreve uring uhungarumlaut uogonek eight.pnum] -22;
+    enum pos braceleft [v y yacute ydieresis ycircumflex ygrave uni1EF9 seven.pnum] -18;
+    enum pos braceleft [w wcircumflex wgrave wacute wdieresis four.pnum] -21;
+    pos braceleft x -7;
+    pos braceleft braceleft -15;
+    pos braceleft igrave 42;
+    pos braceleft idieresis 27;
+    pos braceleft itilde 20;
+    pos braceleft ibreve 24;
+    enum pos braceleft [one.pnum six.pnum] -26;
+    pos bar igrave 11;
+    pos braceright parenright -12;
+    pos braceright bracketright -19;
+    pos braceright braceright -15;
+    enum pos exclamdown [T Tcaron Tbar Tcommaaccent] -38;
+    pos exclamdown V -3;
+    enum pos exclamdown [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -29;
+    enum pos @exception_guillemotleft V -15;
+    enum pos registered [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -23;
+    enum pos registered [J Jcircumflex] -18;
+    enum pos registered [T X Tcaron Tbar Tcommaaccent] -4;
+    pos registered V -3;
+    enum pos registered [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -21;
+    enum pos registered [Z Zacute Zdotaccent Zcaron] -6;
+    pos registered AE -29;
+    enum pos periodcentered [l lacute lcommaaccent lcaron lslash] -60;
+    pos periodcentered two.pnum -11;
+    pos periodcentered three.pnum -7;
+    pos periodcentered four.pnum -4;
+    pos periodcentered seven.pnum -23;
+    enum pos @exception_guillemotright V -25;
+    enum pos @exception_guillemotright X -22;
+    enum pos @exception_guillemotright f -7;
+    enum pos @exception_guillemotright [v AE] -3;
+    enum pos @exception_guillemotright x -23;
+    enum pos @exception_guillemotright Lslash 5;
+    enum pos questiondown [A X a w Agrave Aacute Acircumflex Atilde Adieresis Aring agrave aacute acircumflex atilde adieresis aring ae Amacron amacron Abreve abreve Aogonek aogonek wcircumflex Aringacute aringacute AEacute aeacute wgrave wacute wdieresis uni1EAB uni1EB0] -26;
+    enum pos questiondown [B D E F H I K L M N P R Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Eth Ntilde Thorn Dcaron Dcroat Emacron Ebreve Edotaccent Eogonek Ecaron Hcircumflex Hbar Itilde Imacron Ibreve Idotaccent Kcommaaccent Lacute Lcommaaccent Lcaron Lslash Nacute Ncommaaccent Ncaron Eng Racute Rcommaaccent Rcaron] -20;
+    enum pos questiondown [C x Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -21;
+    enum pos questiondown [G O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute] -22;
+    enum pos questiondown [J Jcircumflex] -6;
+    enum pos questiondown [S Iogonek Sacute Scircumflex Scedilla Scaron Scommaaccent] -19;
+    enum pos questiondown [T Tcaron Tbar Tcommaaccent] -68;
+    enum pos questiondown [U f z Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek zacute zdotaccent zcaron] -23;
+    pos questiondown V -38;
+    enum pos questiondown [W Wcircumflex Wgrave Wacute Wdieresis] -31;
+    enum pos questiondown [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -60;
+    enum pos questiondown [Z s u ugrave uacute ucircumflex udieresis sacute scircumflex scedilla scaron utilde umacron ubreve uring uhungarumlaut uogonek Zacute Zdotaccent Zcaron scommaaccent] -25;
+    enum pos questiondown [b h i j k l m n p r t germandbls igrave iacute icircumflex idieresis ntilde thorn hcircumflex hbar itilde imacron ibreve dotlessi jcircumflex kcommaaccent lacute lcommaaccent lcaron lslash nacute ncommaaccent ncaron eng racute rcommaaccent rcaron tcaron tbar tcommaaccent] -24;
+    enum pos questiondown [c d e o q y AE ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash yacute ydieresis cacute ccircumflex cdotaccent ccaron dcaron dcroat emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe ycircumflex oslashacute uni1EC5 uni1ED7 ygrave uni1EF9] -27;
+    enum pos questiondown [v eth] -28;
+    pos questiondown iogonek -13;
+    enum pos Icircumflex [f bracketright.cap braceright.cap] -4;
+    pos Icircumflex igrave 6;
+    pos Icircumflex eth -6;
+    pos Icircumflex parenright.cap 30;
+    enum pos Idieresis [f bracketright.cap braceright.cap] -4;
+    pos Idieresis igrave 6;
+    pos Idieresis eth -6;
+    pos Idieresis parenright.cap 22;
+    enum pos Thorn [parenright A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -16;
+    enum pos Thorn [comma period quotesinglbase quotedblbase ellipsis] -24;
+    enum pos Thorn [slash backslash] -21;
+    pos Thorn question -8;
+    enum pos Thorn [J V Z Jcircumflex Zacute Zdotaccent Zcaron] -14;
+    enum pos Thorn [T bracketright Tcaron Tbar Tcommaaccent bracketright.cap] -32;
+    enum pos Thorn [W Wcircumflex Wgrave Wacute Wdieresis] -6;
+    pos Thorn X -36;
+    enum pos Thorn [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -37;
+    enum pos Thorn [braceright braceright.cap] -23;
+    pos Thorn AE -19;
+    pos Thorn trademark -3;
+    pos Thorn parenright.cap -17;
+    enum pos germandbls [quotedbl quotesingle registered] -12;
+    enum pos germandbls [asterisk v quoteright quotedblright] -13;
+    enum pos germandbls [question U Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek] -4;
+    enum pos germandbls [J Jcircumflex] -9;
+    enum pos germandbls [T Tcaron Tbar Tcommaaccent] -23;
+    pos germandbls V -24;
+    enum pos germandbls [W Wcircumflex Wgrave Wacute Wdieresis] -16;
+    enum pos germandbls [X g gcircumflex gbreve gdotaccent gcommaaccent] -5;
+    enum pos germandbls [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -38;
+    pos germandbls backslash -20;
+    enum pos germandbls [bracketright y yacute ydieresis ycircumflex ygrave uni1EF9 quoteleft quotedblleft] -15;
+    enum pos germandbls [f x] -6;
+    enum pos germandbls [t braceright tcaron tbar tcommaaccent] -7;
+    enum pos germandbls [w wcircumflex wgrave wacute wdieresis] -8;
+    pos germandbls trademark -10;
+    pos iacute exclam 15;
+    enum pos iacute [quotedbl quotesingle] 25;
+    pos iacute parenright 26;
+    pos iacute asterisk 36;
+    pos iacute question 50;
+    pos iacute backslash 47;
+    pos iacute bracketright 48;
+    enum pos iacute [b h i j k germandbls iacute icircumflex thorn hcircumflex hbar itilde imacron ibreve iogonek dotlessi jcircumflex kcommaaccent] 18;
+    enum pos iacute [l igrave lacute lcommaaccent lcaron lslash] 13;
+    pos iacute bar 16;
+    pos iacute braceright 46;
+    enum pos iacute [idieresis quoteright quotedblright] 6;
+    pos iacute rcaron 42;
+    pos iacute tcaron 10;
+    pos iacute trademark 27;
+    pos icircumflex asterisk 27;
+    pos icircumflex question 19;
+    pos icircumflex igrave 13;
+    pos icircumflex idieresis 6;
+    pos icircumflex trademark 5;
+    enum pos idieresis [quotedbl quotesingle] 4;
+    enum pos idieresis [parenright bracketright] 21;
+    pos idieresis asterisk 33;
+    pos idieresis question 25;
+    pos idieresis backslash 26;
+    pos idieresis braceright 20;
+    pos idieresis igrave 13;
+    pos idieresis idieresis 6;
+    pos idieresis trademark 7;
+    pos eth parenright -15;
+    enum pos eth [comma period quotesinglbase quotedblbase ellipsis] -4;
+    pos eth slash -9;
+    enum pos eth [question B D E F H I K L M N P R v x Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Eth Ntilde Thorn Dcaron Dcroat Emacron Ebreve Edotaccent Eogonek Ecaron Hcircumflex Hbar Itilde Imacron Ibreve Iogonek Idotaccent Kcommaaccent Lacute Lcommaaccent Lcaron Lslash Nacute Ncommaaccent Ncaron Eng Racute Rcommaaccent Rcaron] -5;
+    enum pos eth [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -8;
+    enum pos eth [J Jcircumflex] -19;
+    enum pos eth [T Tcaron Tbar Tcommaaccent] -34;
+    enum pos eth [V braceright] -17;
+    enum pos eth [W AE Wcircumflex Wgrave Wacute Wdieresis] -10;
+    pos eth X -28;
+    enum pos eth [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -37;
+    enum pos eth [Z Zacute Zdotaccent Zcaron] -12;
+    pos eth backslash -18;
+    pos eth bracketright -21;
+    enum pos eth [y yacute ydieresis ycircumflex ygrave uni1EF9] -6;
+    pos eth trademark -3;
+    pos Aogonek asterisk -31;
+    pos Aogonek question -19;
+    pos Aogonek V -28;
+    pos Aogonek backslash -44;
+    pos Aogonek bracketright -10;
+    enum pos Aogonek [f bracketright.cap] -8;
+    pos Aogonek j 53;
+    pos Aogonek v -16;
+    pos Aogonek braceright -9;
+    pos Aogonek registered -21;
+    pos Aogonek eth -5;
+    pos Aogonek quotedblbase 11;
+    pos Aogonek trademark -35;
+    pos Aogonek braceright.cap -6;
+    pos Aogonek at.cap -3;
+    pos aogonek asterisk -6;
+    enum pos aogonek [question trademark] -14;
+    pos aogonek V -27;
+    pos aogonek backslash -40;
+    enum pos aogonek [bracketright v] -5;
+    pos aogonek j 31;
+    pos aogonek braceright -4;
+    enum pos @exception_dcaron [exclam bar] 10;
+    enum pos @exception_dcaron parenright 27;
+    enum pos @exception_dcaron asterisk 44;
+    enum pos @exception_dcaron slash -26;
+    enum pos @exception_dcaron question 46;
+    enum pos @exception_dcaron backslash 49;
+    enum pos @exception_dcaron bracketright 36;
+    enum pos @exception_dcaron f 6;
+    enum pos @exception_dcaron [v zcaron] 18;
+    enum pos @exception_dcaron x 20;
+    enum pos @exception_dcaron braceright 35;
+    enum pos @exception_dcaron germandbls 22;
+    enum pos @exception_dcaron aacute 7;
+    enum pos @exception_dcaron eth 16;
+    enum pos @exception_dcaron ccaron 12;
+    enum pos @exception_dcaron scaron 13;
+    enum pos @exception_dcaron trademark 15;
+    enum pos Eogonek [j jcircumflex] 16;
+    pos Eogonek v -5;
+    pos Eogonek igrave 39;
+    pos Eogonek icircumflex 21;
+    pos Eogonek idieresis 24;
+    pos Eogonek eth -7;
+    pos Eogonek itilde 23;
+    pos Eogonek imacron 3;
+    pos Eogonek ibreve 8;
+    pos Hbar asterisk 16;
+    enum pos Hbar [f bracketright.cap braceright.cap] -4;
+    pos Hbar igrave 6;
+    pos Hbar eth -6;
+    enum pos Itilde [f bracketright.cap braceright.cap] -4;
+    pos Itilde igrave 6;
+    pos Itilde eth -6;
+    pos Itilde parenright.cap 7;
+    enum pos itilde [quotedbl quotesingle] 8;
+    enum pos itilde [parenright trademark] 10;
+    pos itilde asterisk 26;
+    pos itilde question 39;
+    pos itilde backslash 35;
+    enum pos itilde [bracketright braceright] 27;
+    pos itilde igrave 13;
+    pos itilde idieresis 6;
+    enum pos Imacron [f bracketright.cap braceright.cap] -4;
+    pos Imacron igrave 6;
+    pos Imacron eth -6;
+    pos Imacron parenright.cap 27;
+    pos imacron asterisk 16;
+    pos imacron question 14;
+    enum pos imacron [backslash igrave] 13;
+    pos imacron idieresis 6;
+    pos ibreve parenright 22;
+    pos ibreve asterisk 10;
+    enum pos ibreve [question backslash] 14;
+    enum pos ibreve [bracketright braceright] 25;
+    pos ibreve igrave 13;
+    pos ibreve idieresis 6;
+    enum pos Iogonek [f bracketright.cap braceright.cap] -4;
+    pos Iogonek j 5;
+    pos Iogonek igrave 6;
+    pos Iogonek eth -6;
+    pos iogonek j 8;
+    pos iogonek igrave 13;
+    pos iogonek idieresis 6;
+    pos Jcircumflex f -4;
+    pos Jcircumflex igrave 8;
+    pos Jcircumflex eth -5;
+    pos Jcircumflex parenright.cap 34;
+    pos Jcircumflex bracketright.cap 33;
+    pos Jcircumflex braceright.cap 31;
+    enum pos jcircumflex [quotedbl quotesingle idieresis] 6;
+    pos jcircumflex asterisk 27;
+    pos jcircumflex question 24;
+    pos jcircumflex igrave 13;
+    pos jcircumflex trademark 10;
+    enum pos Lcaron [quotedbl quotesingle] -74;
+    pos Lcaron asterisk -34;
+    enum pos Lcaron [question bracketright f] -6;
+    enum pos Lcaron [T Tcaron Tbar Tcommaaccent] -29;
+    enum pos Lcaron [V W Wcircumflex Wgrave Wacute Wdieresis] -32;
+    enum pos Lcaron [Y Yacute Ycircumflex Ydieresis Ygrave] -20;
+    pos Lcaron backslash -48;
+    pos Lcaron v -38;
+    pos Lcaron braceright -5;
+    pos Lcaron registered -65;
+    pos Lcaron periodcentered -24;
+    pos Lcaron uni1EF8 -18;
+    enum pos Lcaron [quoteleft quotedblleft] -59;
+    enum pos Lcaron [quoteright quotedblright] -62;
+    pos Lcaron trademark -69;
+    pos Lcaron periodcentered.cap -73;
+    pos Lcaron bracketright.cap -4;
+    pos tcaron asterisk 21;
+    enum pos tcaron [comma period quotesinglbase quotedblbase ellipsis] -38;
+    enum pos tcaron [hyphen endash emdash] -62;
+    pos tcaron slash -27;
+    enum pos tcaron [question backslash b h i j k germandbls igrave iacute icircumflex idieresis thorn hcircumflex hbar itilde imacron ibreve iogonek dotlessi jcircumflex kcommaaccent] 10;
+    enum pos tcaron [bracketright f] 7;
+    enum pos tcaron [c d e o q ccedilla egrave eacute ecircumflex edieresis ograve oacute ocircumflex otilde odieresis oslash cacute ccircumflex cdotaccent ccaron dcaron dcroat emacron ebreve edotaccent eogonek ecaron omacron obreve ohungarumlaut oe oslashacute uni1EC5 uni1ED7] -12;
+    enum pos tcaron [g gcircumflex gbreve gdotaccent gcommaaccent] -7;
+    enum pos tcaron [l braceright lacute lcommaaccent lcaron lslash quoteleft quotedblleft] 6;
+    enum pos tcaron [t tcaron tbar tcommaaccent] 14;
+    enum pos tcaron [v x] 20;
+    enum pos tcaron [w wcircumflex wgrave wacute wdieresis] 13;
+    enum pos tcaron [y yacute ydieresis ycircumflex ygrave uni1EF9] 19;
+    enum pos tcaron [guillemotleft guilsinglleft] -51;
+    enum pos tcaron [guillemotright guilsinglright] -11;
+    pos tcaron adieresis 8;
+    pos tcaron eth -16;
+    pos uogonek parenright -8;
+    pos uogonek question -5;
+    pos uogonek V -23;
+    pos uogonek X -4;
+    pos uogonek backslash -26;
+    pos uogonek bracketright -11;
+    pos uogonek j 8;
+    enum pos uogonek [braceright trademark] -10;
+    enum pos @exception_quoteleft AE -49;
+    enum pos @exception_quoteleft igrave 36;
+    enum pos @exception_quoteleft icircumflex 11;
+    enum pos @exception_quoteleft idieresis 27;
+    enum pos @exception_quoteleft eth -4;
+    enum pos @exception_quoteleft itilde 21;
+    enum pos @exception_quoteleft ibreve 12;
+    enum pos @exception_quoteleft jcircumflex 6;
+    pos quoteright ampersand -27;
+    pos quoteright slash -72;
+    pos quoteright at -24;
+    pos quoteright AE -53;
+    pos quoteright igrave 39;
+    pos quoteright icircumflex 7;
+    pos quoteright idieresis 34;
+    pos quoteright eth -4;
+    pos quoteright itilde 26;
+    pos quoteright imacron 9;
+    pos quoteright ibreve 19;
+    pos quotedblright ampersand -27;
+    pos quotedblright slash -72;
+    pos quotedblright at -24;
+    pos quotedblright AE -53;
+    pos quotedblright igrave 39;
+    pos quotedblright icircumflex 7;
+    pos quotedblright idieresis 34;
+    pos quotedblright eth -4;
+    pos quotedblright itilde 26;
+    pos quotedblright imacron 9;
+    pos quotedblright ibreve 19;
+    pos quotedblright jcircumflex 5;
+    enum pos trademark [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -25;
+    enum pos trademark [J Jcircumflex] -16;
+    pos trademark AE -31;
+    pos trademark igrave 33;
+    enum pos trademark [icircumflex idieresis] 26;
+    pos trademark itilde 15;
+    pos trademark ibreve 12;
+    pos trademark jcircumflex 22;
+    enum pos zero.pnum [quotedbl quotesingle parenright] -19;
+    pos zero.pnum backslash -39;
+    pos zero.pnum bracketright -31;
+    pos zero.pnum braceright -25;
+    pos one.pnum parenright -7;
+    pos one.pnum backslash -23;
+    pos one.pnum bracketright -11;
+    pos one.pnum braceright -10;
+    enum pos two.pnum [quotedbl quotesingle] -4;
+    pos two.pnum backslash -34;
+    pos two.pnum bracketright -10;
+    pos two.pnum braceright -9;
+    enum pos three.pnum [quotedbl quotesingle] -5;
+    pos three.pnum parenright -16;
+    enum pos three.pnum [hyphen endash emdash] -3;
+    pos three.pnum backslash -34;
+    pos three.pnum bracketright -27;
+    pos three.pnum braceright -23;
+    enum pos four.pnum [quotedbl quotesingle] -56;
+    pos four.pnum parenright -10;
+    enum pos four.pnum [hyphen periodcentered endash emdash] -4;
+    pos four.pnum backslash -59;
+    pos four.pnum bracketright -20;
+    pos four.pnum braceright -17;
+    pos four.pnum one.pnum -8;
+    pos four.pnum seven.pnum -18;
+    pos five.pnum parenright -10;
+    pos five.pnum backslash -20;
+    pos five.pnum bracketright -24;
+    pos five.pnum braceright -19;
+    pos five.pnum one.pnum -4;
+    pos six.pnum parenright -13;
+    enum pos six.pnum [backslash bracketright] -25;
+    pos six.pnum braceright -19;
+    pos six.pnum one.pnum -4;
+    pos seven.pnum parenright -13;
+    enum pos seven.pnum [comma period quotesinglbase quotedblbase ellipsis] -41;
+    enum pos seven.pnum [hyphen endash emdash] -4;
+    pos seven.pnum slash -29;
+    pos seven.pnum backslash -9;
+    pos seven.pnum bracketright -28;
+    pos seven.pnum braceright -21;
+    pos seven.pnum four.pnum -7;
+    enum pos eight.pnum [quotedbl quotesingle] -4;
+    pos eight.pnum parenright -15;
+    pos eight.pnum backslash -34;
+    pos eight.pnum bracketright -27;
+    pos eight.pnum braceright -22;
+    enum pos nine.pnum [quotedbl quotesingle parenright] -19;
+    pos nine.pnum backslash -39;
+    pos nine.pnum bracketright -32;
+    pos nine.pnum braceright -26;
+    enum pos questiondown.cap [C G O Q Ccedilla Ograve Oacute Ocircumflex Otilde Odieresis Oslash Cacute Ccircumflex Cdotaccent Ccaron Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute] -3;
+    enum pos questiondown.cap [T Tcaron Tbar Tcommaaccent] -13;
+    pos questiondown.cap V -19;
+    enum pos questiondown.cap [W Wcircumflex Wgrave Wacute Wdieresis] -6;
+    enum pos questiondown.cap [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -27;
+    enum pos @exception_endash.cap V -24;
+    enum pos @exception_endash.cap X -41;
+    enum pos @exception_endash.cap AE -16;
+    enum pos parenleft.cap [C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -13;
+    enum pos parenleft.cap [G O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute] -14;
+    pos parenleft.cap Icircumflex 34;
+    pos parenleft.cap Idieresis 23;
+    pos parenleft.cap Itilde 22;
+    pos parenleft.cap Jcircumflex 17;
+    enum pos bracketleft.cap [A Agrave Aacute Acircumflex Atilde Adieresis Aring AE Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -8;
+    enum pos bracketleft.cap [B D E F H I K L M N P R Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Eth Ntilde Thorn Dcaron Dcroat Emacron Ebreve Edotaccent Eogonek Ecaron Hcircumflex Hbar Itilde Imacron Ibreve Iogonek Idotaccent Kcommaaccent Lacute Lcommaaccent Lcaron Lslash Nacute Ncommaaccent Ncaron Eng Racute Rcommaaccent Rcaron] -4;
+    enum pos bracketleft.cap [C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -22;
+    enum pos bracketleft.cap [G O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute] -24;
+    enum pos bracketleft.cap [S Y Yacute Sacute Scircumflex Scedilla Scaron Ycircumflex Ydieresis Scommaaccent Ygrave uni1EF8] -6;
+    enum pos bracketleft.cap [U V W Ugrave Uacute Ucircumflex Udieresis Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek Wcircumflex Wgrave Wacute Wdieresis] -5;
+    pos bracketleft.cap Jcircumflex 14;
+    enum pos braceleft.cap [A Agrave Aacute Acircumflex Atilde Adieresis Aring AE Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -7;
+    enum pos braceleft.cap [B D E F H I K L M N P R W Egrave Eacute Ecircumflex Edieresis Igrave Iacute Icircumflex Idieresis Eth Ntilde Thorn Dcaron Dcroat Emacron Ebreve Edotaccent Eogonek Ecaron Hcircumflex Hbar Itilde Imacron Ibreve Iogonek Idotaccent Kcommaaccent Lacute Lcommaaccent Lcaron Lslash Nacute Ncommaaccent Ncaron Eng Racute Rcommaaccent Rcaron Wcircumflex Wgrave Wacute Wdieresis] -4;
+    enum pos braceleft.cap [C Ccedilla Cacute Ccircumflex Cdotaccent Ccaron] -18;
+    enum pos braceleft.cap [G O Q Ograve Oacute Ocircumflex Otilde Odieresis Oslash Gcircumflex Gbreve Gdotaccent Gcommaaccent Omacron Obreve Ohungarumlaut OE Oslashacute] -19;
+    enum pos braceleft.cap [S U V Ugrave Uacute Ucircumflex Udieresis Sacute Scircumflex Scedilla Scaron Utilde Umacron Ubreve Uring Uhungarumlaut Uogonek Scommaaccent] -5;
+    enum pos braceleft.cap [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -6;
+    pos braceleft.cap Jcircumflex 13;
+    enum pos at.cap [A Agrave Aacute Acircumflex Atilde Adieresis Aring Amacron Abreve Aogonek Aringacute AEacute uni1EB0] -3;
+    enum pos at.cap [J Jcircumflex] -5;
+    enum pos at.cap [Y Yacute Ycircumflex Ydieresis Ygrave uni1EF8] -24;
+    pos at.cap AE -4;
+
+    pos @left_A @right_C -10;
+    pos @left_A @right_G -11;
+    pos @left_A @right_S -7;
+    pos @left_A @right_T -41;
+    pos @left_A @right_U -6;
+    pos @left_A @right_W -20;
+    pos @left_A @right_Y -51;
+    pos @left_A @right_d -5;
+    pos @left_A @right_g -8;
+    pos @left_A @right_hyphen -4;
+    pos @left_A @right_endash.cap -12;
+    pos @left_A @right_c -5;
+    pos @left_A @right_quoteleft -32;
+    pos @left_A @right_quoteright -33;
+    pos @left_A @right_quotedbl -35;
+    pos @left_A @right_t -13;
+    pos @left_A @right_w -14;
+    pos @left_A @right_y -16;
+    pos @left_C @right_C -3;
+    pos @left_C @right_G -8;
+    pos @left_C @right_d -8;
+    pos @left_C @right_g -14;
+    pos @left_C @right_hyphen -24;
+    pos @left_C @right_endash.cap -29;
+    pos @left_C @right_c -9;
+    pos @left_C @right_w -11;
+    pos @left_C @right_y -9;
+    pos @left_C @right_guillemotleft -7;
+    pos @left_C @right_u -8;
+    pos @left_D @right_T -13;
+    pos @left_D @right_Y -27;
+    pos @left_D @right_A -12;
+    pos @left_D @right_J -12;
+    pos @left_D @right_Z -3;
+    pos @left_D @right_comma -7;
+    pos @left_E @right_C -6;
+    pos @left_E @right_G -7;
+    pos @left_E @right_d -7;
+    pos @left_E @right_g -13;
+    pos @left_E @right_hyphen -17;
+    pos @left_E @right_endash.cap -16;
+    pos @left_E @right_c -7;
+    pos @left_E @right_t -3;
+    pos @left_E @right_w -9;
+    pos @left_E @right_y -5;
+    pos @left_E @right_guillemotleft -5;
+    pos @left_E @right_u -3;
+    pos @left_G @right_Y -16;
+    pos @left_G @right_g -6;
+    pos @left_G @right_w -7;
+    pos @left_G @right_y -6;
+    pos @left_G @right_J -4;
+    pos @left_H @right_d -5;
+    pos @left_H @right_g -9;
+    pos @left_H @right_c -6;
+    pos @left_H @right_w -4;
+    pos @left_H @right_J -3;
+    pos @left_J @right_d -5;
+    pos @left_J @right_g -8;
+    pos @left_J @right_c -5;
+    pos @left_J @right_w -4;
+    pos @left_K @right_C -9;
+    pos @left_K @right_G -11;
+    pos @left_K @right_d -14;
+    pos @left_K @right_g -15;
+    pos @left_K @right_hyphen -30;
+    pos @left_K @right_endash.cap -35;
+    pos @left_K @right_c -16;
+    pos @left_K @right_t -10;
+    pos @left_K @right_w -22;
+    pos @left_K @right_y -21;
+    pos @left_K @right_guillemotleft -19;
+    pos @left_K @right_u -15;
+    pos @left_K @right_a -4;
+    pos @left_K @right_m -5;
+    pos @left_L @right_C -7;
+    pos @left_L @right_G -12;
+    pos @left_L @right_T -84;
+    pos @left_L @right_U -9;
+    pos @left_L @right_W -44;
+    pos @left_L @right_Y -87;
+    pos @left_L @right_g -4;
+    pos @left_L @right_hyphen -59;
+    pos @left_L @right_endash.cap -71;
+    pos @left_L @right_quoteleft -82;
+    pos @left_L @right_quoteright -81;
+    pos @left_L @right_quotedbl -82;
+    pos @left_L @right_t -14;
+    pos @left_L @right_w -26;
+    pos @left_L @right_y -39;
+    pos @left_L @right_guillemotleft -17;
+    pos @left_L @right_guillemotright -6;
+    pos @left_O @right_T -13;
+    pos @left_O @right_Y -28;
+    pos @left_O @right_A -11;
+    pos @left_O @right_J -11;
+    pos @left_O @right_comma -5;
+    pos @left_R @right_T -4;
+    pos @left_R @right_Y -22;
+    pos @left_R @right_d -8;
+    pos @left_R @right_g -8;
+    pos @left_R @right_hyphen -4;
+    pos @left_R @right_c -8;
+    pos @left_R @right_guillemotleft -6;
+    pos @left_R @right_A -7;
+    pos @left_R @right_a -4;
+    pos @left_S @right_Y -15;
+    pos @left_S @right_g -7;
+    pos @left_S @right_t -7;
+    pos @left_S @right_w -8;
+    pos @left_S @right_y -8;
+    pos @left_S @right_A -9;
+    pos @left_S @right_J -6;
+    pos @left_T @right_C -6;
+    pos @left_T @right_G -12;
+    pos @left_T @right_d -77;
+    pos @left_T @right_g -86;
+    pos @left_T @right_hyphen -60;
+    pos @left_T @right_endash.cap -60;
+    pos @left_T @right_c -79;
+    pos @left_T @right_t -17;
+    pos @left_T @right_w -58;
+    pos @left_T @right_y -58;
+    pos @left_T @right_guillemotleft -58;
+    pos @left_T @right_u -68;
+    pos @left_T @right_A -41;
+    pos @left_T @right_J -14;
+    pos @left_T @right_comma -59;
+    pos @left_T @right_a -79;
+    pos @left_T @right_m -67;
+    pos @left_T @right_guillemotright -52;
+    pos @left_T @right_b -3;
+    pos @left_T @right_colon -51;
+    pos @left_T @right_s -77;
+    pos @left_T @right_z -77;
+    pos @left_U @right_d -6;
+    pos @left_U @right_g -10;
+    pos @left_U @right_c -5;
+    pos @left_U @right_u -6;
+    pos @left_U @right_A -6;
+    pos @left_U @right_J -10;
+    pos @left_U @right_comma -10;
+    pos @left_U @right_a -4;
+    pos @left_U @right_m -4;
+    pos @left_U @right_s -5;
+    pos @left_U @right_z -4;
+    pos @left_W @right_d -19;
+    pos @left_W @right_g -22;
+    pos @left_W @right_hyphen -17;
+    pos @left_W @right_endash.cap -14;
+    pos @left_W @right_c -20;
+    pos @left_W @right_guillemotleft -16;
+    pos @left_W @right_u -11;
+    pos @left_W @right_A -20;
+    pos @left_W @right_J -12;
+    pos @left_W @right_comma -32;
+    pos @left_W @right_a -15;
+    pos @left_W @right_m -14;
+    pos @left_W @right_guillemotright -3;
+    pos @left_W @right_s -14;
+    pos @left_W @right_z -5;
+    pos @left_Y @right_C -26;
+    pos @left_Y @right_G -29;
+    pos @left_Y @right_S -18;
+    pos @left_Y @right_d -69;
+    pos @left_Y @right_g -73;
+    pos @left_Y @right_hyphen -67;
+    pos @left_Y @right_endash.cap -62;
+    pos @left_Y @right_c -70;
+    pos @left_Y @right_t -17;
+    pos @left_Y @right_w -42;
+    pos @left_Y @right_y -38;
+    pos @left_Y @right_guillemotleft -62;
+    pos @left_Y @right_u -55;
+    pos @left_Y @right_A -51;
+    pos @left_Y @right_J -27;
+    pos @left_Y @right_comma -72;
+    pos @left_Y @right_a -64;
+    pos @left_Y @right_m -60;
+    pos @left_Y @right_guillemotright -42;
+    pos @left_Y @right_colon -40;
+    pos @left_Y @right_s -70;
+    pos @left_Y @right_z -49;
+    pos @left_Z @right_d -9;
+    pos @left_Z @right_g -15;
+    pos @left_Z @right_hyphen -24;
+    pos @left_Z @right_endash.cap -30;
+    pos @left_Z @right_c -9;
+    pos @left_Z @right_w -11;
+    pos @left_Z @right_y -9;
+    pos @left_Z @right_guillemotleft -7;
+    pos @left_Z @right_u -9;
+    pos @left_Z @right_m -5;
+    pos @left_a @right_T -73;
+    pos @left_a @right_U -7;
+    pos @left_a @right_W -17;
+    pos @left_a @right_Y -65;
+    pos @left_a @right_quotedbl -7;
+    pos @left_a @right_w -3;
+    pos @left_a @right_y -6;
+    pos @left_b @right_S -6;
+    pos @left_b @right_T -78;
+    pos @left_b @right_U -4;
+    pos @left_b @right_W -18;
+    pos @left_b @right_Y -67;
+    pos @left_b @right_quoteleft -7;
+    pos @left_b @right_quoteright -7;
+    pos @left_b @right_quotedbl -14;
+    pos @left_b @right_y -8;
+    pos @left_b @right_A -6;
+    pos @left_b @right_J -17;
+    pos @left_b @right_Z -9;
+    pos @left_b @right_B -5;
+    pos @left_c @right_T -86;
+    pos @left_c @right_W -4;
+    pos @left_c @right_Y -49;
+    pos @left_c @right_g -5;
+    pos @left_c @right_hyphen -27;
+    pos @left_c @right_c -5;
+    pos @left_c @right_guillemotleft -21;
+    pos @left_c @right_J -3;
+    pos @left_c @right_guillemotright -3;
+    pos @left_colon @right_T -51;
+    pos @left_colon @right_Y -40;
+    pos @left_d @right_J -7;
+    pos @left_e @right_T -81;
+    pos @left_e @right_U -4;
+    pos @left_e @right_W -16;
+    pos @left_e @right_Y -81;
+    pos @left_e @right_quoteleft -4;
+    pos @left_e @right_quoteright -4;
+    pos @left_e @right_quotedbl -11;
+    pos @left_e @right_y -8;
+    pos @left_e @right_J -7;
+    pos @left_e @right_Z -5;
+    pos @left_g @right_T -60;
+    pos @left_g @right_Y -32;
+    pos @left_g @right_hyphen -11;
+    pos @left_g @right_guillemotleft -7;
+    pos @left_guillemotleft @right_T -55;
+    pos @left_guillemotleft @right_W -3;
+    pos @left_guillemotleft @right_Y -43;
+    pos @left_guillemotleft @right_quoteright -15;
+    pos @left_guillemotleft @right_quotedbl -16;
+    pos @left_guillemotleft @right_t -3;
+    pos @left_guillemotleft @right_J -8;
+    pos @left_guillemotright @right_S -7;
+    pos @left_guillemotright @right_T -58;
+    pos @left_guillemotright @right_W -15;
+    pos @left_guillemotright @right_Y -60;
+    pos @left_guillemotright @right_quoteright -37;
+    pos @left_guillemotright @right_quotedbl -42;
+    pos @left_guillemotright @right_t -3;
+    pos @left_guillemotright @right_w -3;
+    pos @left_guillemotright @right_y -12;
+    pos @left_guillemotright @right_J -8;
+    pos @left_guillemotright @right_Z -5;
+    pos @left_guillemotright @right_z -18;
+    pos @left_hyphen @right_S -22;
+    pos @left_hyphen @right_T -60;
+    pos @left_hyphen @right_W -17;
+    pos @left_hyphen @right_Y -67;
+    pos @left_hyphen @right_quoteright -61;
+    pos @left_hyphen @right_quotedbl -66;
+    pos @left_hyphen @right_t -12;
+    pos @left_hyphen @right_w -3;
+    pos @left_hyphen @right_y -12;
+    pos @left_hyphen @right_A -4;
+    pos @left_hyphen @right_J -22;
+    pos @left_hyphen @right_Z -23;
+    pos @left_hyphen @right_a -4;
+    pos @left_hyphen @right_z -24;
+    pos @left_endash.cap @right_S -18;
+    pos @left_endash.cap @right_T -60;
+    pos @left_endash.cap @right_W -14;
+    pos @left_endash.cap @right_Y -61;
+    pos @left_endash.cap @right_A -12;
+    pos @left_endash.cap @right_J -22;
+    pos @left_endash.cap @right_Z -29;
+    pos @left_i @right_J -7;
+    pos @left_k @right_T -63;
+    pos @left_k @right_U -4;
+    pos @left_k @right_Y -38;
+    pos @left_k @right_d -9;
+    pos @left_k @right_g -8;
+    pos @left_k @right_hyphen -29;
+    pos @left_k @right_c -11;
+    pos @left_k @right_guillemotleft -23;
+    pos @left_l @right_J -7;
+    pos @left_dcaron @right_d -9;
+    pos @left_dcaron @right_g -7;
+    pos @left_dcaron @right_hyphen -40;
+    pos @left_dcaron @right_c -10;
+    pos @left_dcaron @right_quotedbl 22;
+    pos @left_dcaron @right_t 19;
+    pos @left_dcaron @right_w 10;
+    pos @left_dcaron @right_y 17;
+    pos @left_dcaron @right_guillemotleft -33;
+    pos @left_dcaron @right_comma -39;
+    pos @left_dcaron @right_b 48;
+    pos @left_dcaron @right_s -3;
+    pos @left_dcaron @right_h 48;
+    pos @left_dcaron @right_i 48;
+    pos @left_dcaron @right_l 42;
+    pos @left_h @right_S -5;
+    pos @left_h @right_T -81;
+    pos @left_h @right_U -6;
+    pos @left_h @right_W -18;
+    pos @left_h @right_Y -68;
+    pos @left_h @right_quoteleft -3;
+    pos @left_h @right_quoteright -4;
+    pos @left_h @right_quotedbl -11;
+    pos @left_h @right_w -4;
+    pos @left_h @right_y -5;
+    pos @left_h @right_J -8;
+    pos @left_h @right_Z -5;
+    pos @left_o @right_S -8;
+    pos @left_o @right_T -81;
+    pos @left_o @right_U -5;
+    pos @left_o @right_W -20;
+    pos @left_o @right_Y -70;
+    pos @left_o @right_quoteleft -4;
+    pos @left_o @right_quoteright -5;
+    pos @left_o @right_quotedbl -13;
+    pos @left_o @right_y -9;
+    pos @left_o @right_A -5;
+    pos @left_o @right_J -18;
+    pos @left_o @right_Z -9;
+    pos @left_o @right_B -6;
+    pos @left_comma @right_C -5;
+    pos @left_comma @right_G -5;
+    pos @left_comma @right_T -60;
+    pos @left_comma @right_U -10;
+    pos @left_comma @right_W -32;
+    pos @left_comma @right_Y -72;
+    pos @left_comma @right_hyphen -15;
+    pos @left_comma @right_quoteleft -127;
+    pos @left_comma @right_quoteright -130;
+    pos @left_comma @right_quotedbl -135;
+    pos @left_comma @right_t -16;
+    pos @left_comma @right_w -22;
+    pos @left_comma @right_y -30;
+    pos @left_quoteleft @right_d -23;
+    pos @left_quoteleft @right_g -15;
+    pos @left_quoteleft @right_c -17;
+    pos @left_quoteleft @right_A -40;
+    pos @left_quoteleft @right_J -16;
+    pos @left_quoteleft @right_comma -139;
+    pos @left_quoteleft @right_s -12;
+    pos @left_quoteright @right_G -10;
+    pos @left_quoteright @right_d -29;
+    pos @left_quoteright @right_g -20;
+    pos @left_quoteright @right_hyphen -78;
+    pos @left_quoteright @right_c -24;
+    pos @left_quoteright @right_guillemotleft -60;
+    pos @left_quoteright @right_A -43;
+    pos @left_quoteright @right_J -16;
+    pos @left_quoteright @right_comma -147;
+    pos @left_quoteright @right_a -10;
+    pos @left_quoteright @right_m -6;
+    pos @left_quoteright @right_guillemotright -27;
+    pos @left_quoteright @right_colon -9;
+    pos @left_quoteright @right_s -17;
+    pos @left_quotedbl @right_d -16;
+    pos @left_quotedbl @right_g -10;
+    pos @left_quotedbl @right_hyphen -67;
+    pos @left_quotedbl @right_c -13;
+    pos @left_quotedbl @right_guillemotleft -45;
+    pos @left_quotedbl @right_A -36;
+    pos @left_quotedbl @right_J -17;
+    pos @left_quotedbl @right_comma -135;
+    pos @left_quotedbl @right_guillemotright -16;
+    pos @left_r @right_T -54;
+    pos @left_r @right_Y -24;
+    pos @left_r @right_d -5;
+    pos @left_r @right_g -3;
+    pos @left_r @right_hyphen -35;
+    pos @left_r @right_c -4;
+    pos @left_r @right_guillemotleft -32;
+    pos @left_r @right_A -27;
+    pos @left_r @right_J -21;
+    pos @left_r @right_Z -11;
+    pos @left_r @right_comma -53;
+    pos @left_r @right_guillemotright -10;
+    pos @left_s @right_T -78;
+    pos @left_s @right_W -12;
+    pos @left_s @right_Y -53;
+    pos @left_s @right_hyphen -4;
+    pos @left_s @right_y -7;
+    pos @left_s @right_J -9;
+    pos @left_t @right_T -59;
+    pos @left_t @right_Y -31;
+    pos @left_t @right_hyphen -10;
+    pos @left_t @right_guillemotleft -19;
+    pos @left_t @right_guillemotright -8;
+    pos @left_q @right_T -68;
+    pos @left_q @right_U -4;
+    pos @left_q @right_W -14;
+    pos @left_q @right_Y -60;
+    pos @left_q @right_J -7;
+    pos @left_q @right_Z -4;
+    pos @left_w @right_T -58;
+    pos @left_w @right_Y -42;
+    pos @left_w @right_g -5;
+    pos @left_w @right_hyphen -3;
+    pos @left_w @right_guillemotleft -3;
+    pos @left_w @right_A -14;
+    pos @left_w @right_J -18;
+    pos @left_w @right_Z -13;
+    pos @left_w @right_comma -22;
+    pos @left_w @right_B -4;
+    pos @left_y @right_T -58;
+    pos @left_y @right_Y -37;
+    pos @left_y @right_d -9;
+    pos @left_y @right_g -9;
+    pos @left_y @right_hyphen -12;
+    pos @left_y @right_c -9;
+    pos @left_y @right_guillemotleft -12;
+    pos @left_y @right_A -16;
+    pos @left_y @right_J -18;
+    pos @left_y @right_Z -11;
+    pos @left_y @right_comma -30;
+    pos @left_y @right_a -8;
+    pos @left_y @right_s -7;
+    pos @left_z @right_T -78;
+    pos @left_z @right_U -4;
+    pos @left_z @right_W -6;
+    pos @left_z @right_Y -51;
+    pos @left_z @right_hyphen -22;
+    pos @left_z @right_guillemotleft -18;
+    pos @left_z @right_J -3;
+} kern;

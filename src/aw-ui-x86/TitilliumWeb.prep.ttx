@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ttFont sfntVersion="\x00\x01\x00\x00">
+  <prep>
+    <assembly>
+      /* Shared by the Regular, SemiBold and Bold resources. */
+      PUSHW[ ] 511
+      SCANCTRL[ ]
+      PUSHB[ ] 4
+      SCANTYPE[ ]
+    </assembly>
+  </prep>
+</ttFont>
