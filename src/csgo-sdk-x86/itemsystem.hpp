@@ -30,7 +30,8 @@ public:
     };
     const VTable* vtable;
     int field4;
-    int index;
+    short index;
+    short field10;
     std::byte fields12[64];
     const char* localizationToken;
     std::byte fields80[28];
