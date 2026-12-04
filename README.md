@@ -5,7 +5,13 @@
 # state
 
 - devldr starts, loadmodule command is not registring
-- csgo injects, looks like everything works: menu, visuals, ragebot, misc options; crashes on game exit
+- csgo:
+  - works:
+    - menu, visuals, ragebot, misc
+  - issues:
+    - skins do not work
+    - ragebot accuracy fire modes (shift fire, defensive fire, defensive warp fire) do not work, charge is always 0
+    - crashes on game exit
 - custom crt does not work, as a temporary hack i pasted the DllMain from qo0-base, inject with your favorite loadlibrary injector
 
 # plans
