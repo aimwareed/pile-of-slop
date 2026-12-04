@@ -20,6 +20,12 @@ if(CMAKE_CROSSCOMPILING)
 else()
   add_executable(luajit_minilua "${src}/host/minilua.c")
   add_executable(luajit_buildvm ${host_sources} "${gen}/buildvm_arch.h")
+  if(MSVC)
+    # Host generators use the ordinary MSVC CRT rather than the freestanding
+    # stdio declarations used by the target LuaJIT archive.
+    target_compile_options(luajit_minilua PRIVATE /U_NO_CRT_STDIO_INLINE)
+    target_compile_options(luajit_buildvm PRIVATE /U_NO_CRT_STDIO_INLINE)
+  endif()
   target_include_directories(luajit_buildvm PRIVATE "${src}" "${gen}")
   set(minilua luajit_minilua)
   set(buildvm luajit_buildvm)

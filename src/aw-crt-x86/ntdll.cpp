@@ -12,33 +12,71 @@
 
 namespace aw {
 namespace {
-#if defined(_M_IX86) || defined(__i386__)
+#if defined(_MSC_VER) && defined(_M_IX86)
+__declspec(naked) void SpoofReturnVoidContinuation() {
+    __asm {
+        mov edx, [ebx + 4]
+        mov ebx, [ebx + 8]
+        jmp edx
+    }
+}
+
+__declspec(naked) void SpoofReturnUnicodeContinuation() {
+    __asm {
+        mov edx, [ebx + 4]
+        mov ebx, [ebx + 8]
+        jmp edx
+    }
+}
+
+__declspec(naked) long __fastcall RetAddrSpoofStdCall(void* target, SpoofContext&, void* argument) {
+    __asm {
+        mov [edx + 8], ebx
+        mov ebx, edx
+        mov edx, [esp]
+        mov [ebx + 4], edx
+        mov edx, [ebx]
+        mov [esp], edx
+        mov edx, offset SpoofReturnVoidContinuation
+        mov [ebx], edx
+        jmp ecx
+    }
+}
+
+__declspec(naked) long __fastcall RetAddrSpoofStdCall(void* target, SpoofContext&,
+                                                      const wchar_t* searchPath, unsigned long* flags,
+                                                      const _UNICODE_STRING* moduleName, void** moduleHandle) {
+    __asm {
+        mov [edx + 8], ebx
+        mov ebx, edx
+        mov edx, [esp]
+        mov [ebx + 4], edx
+        mov edx, [ebx]
+        mov [esp], edx
+        mov edx, offset SpoofReturnUnicodeContinuation
+        mov [ebx], edx
+        jmp ecx
+    }
+}
+#elif defined(__i386__)
 __attribute__((naked))
-#endif
 void SpoofReturnVoidContinuation() {
-#if defined(_M_IX86) || defined(__i386__)
     __asm__ volatile(
         "movl 4(%%ebx), %%edx\n\t"
         "movl 8(%%ebx), %%ebx\n\t"
         "jmp *%%edx"
         : : : "memory");
-#endif
 }
 
-#if defined(_M_IX86) || defined(__i386__)
 __attribute__((naked))
-#endif
 void SpoofReturnUnicodeContinuation() {
-#if defined(_M_IX86) || defined(__i386__)
     __asm__ volatile(
         "movl 4(%%ebx), %%edx\n\t"
         "movl 8(%%ebx), %%ebx\n\t"
         "jmp *%%edx"
         : : : "memory");
-#endif
 }
 
-#if defined(_M_IX86) || defined(__i386__)
 template<class... Args>
 __attribute__((fastcall, naked))
 long RetAddrSpoofStdCall(void* target, SpoofContext&, Args...) {
@@ -90,13 +128,13 @@ long __stdcall SpoofImport::Call(const wchar_t* searchPath, unsigned long* flags
 }
 }
 
-extern "C" __stdcall long aw_LdrLoadDll(const wchar_t* searchPath, unsigned long* flags,
+extern "C" long __stdcall aw_LdrLoadDll(const wchar_t* searchPath, unsigned long* flags,
                                          const _UNICODE_STRING* moduleName, void** moduleHandle) {
     static aw::SpoofImport loadDll(0x84c05e40, 0x183679f2);
     return loadDll.Call(searchPath, flags, moduleName, moduleHandle);
 }
 
-extern "C" __stdcall long aw_LdrUnloadDll(void* moduleHandle) {
+extern "C" long __stdcall aw_LdrUnloadDll(void* moduleHandle) {
     static aw::SpoofImport unloadDll(0x84c05e40, 0xfed4b3c2);
     return unloadDll.Call(moduleHandle);
 }

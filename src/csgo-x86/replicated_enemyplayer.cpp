@@ -237,7 +237,7 @@ void ReplicatedEnemyPlayer::UpdateResolveRecord(ReplicatedRecord* record) {
     ReplicatedPlayerLock lock(&bones, player, 0, 0);
     bones.SetupBones(bones.origin, modelAngles, eyeAngles, pose, layers, record->matrices[0].data(), 0x300);
 }
-#if defined(_WIN32) && !defined(_WIN64)
+#if defined(_WIN32) && !defined(_WIN64) && (!defined(_ITERATOR_DEBUG_LEVEL) || _ITERATOR_DEBUG_LEVEL == 0)
 static_assert(sizeof(ReplicatedEnemyPlayer) == 0x192650);
 #endif
 }

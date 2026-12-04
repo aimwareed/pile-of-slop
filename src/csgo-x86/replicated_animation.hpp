@@ -199,7 +199,7 @@ private:
     ReplicatedBoneState* state;
     sdk::MDLCache* cache;
 };
-#if defined(_WIN32) && !defined(_WIN64)
+#if defined(_WIN32) && !defined(_WIN64) && (!defined(_ITERATOR_DEBUG_LEVEL) || _ITERATOR_DEBUG_LEVEL == 0)
 static_assert(sizeof(ReplicatedAnimState) == 1664 && sizeof(ReplicatedBoneState) == 2000);
 #endif
 }

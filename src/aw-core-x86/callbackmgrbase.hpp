@@ -2,6 +2,7 @@
 
 #include "typedobject.hpp"
 
+#include <cstring>
 #include <vector>
 
 namespace aw {
@@ -36,16 +37,34 @@ public:
 
     template <typename TEvent, typename TObj>
     void RegisterCallback(TObj* obj, int priority, CallbackFlags flags, void (TObj::*fn)(TEvent&)) {
+        CallbackEntry::FnPtr fnPtr = nullptr;
+        auto rawObj = reinterpret_cast<std::uintptr_t>(obj);
+#if defined(_MSC_VER) && defined(_M_IX86)
+        static_assert(sizeof(fn) >= sizeof(fnPtr));
+        static_assert(sizeof(fn) <= 2 * sizeof(std::uintptr_t),
+                      "Virtual-inheritance member pointers are not supported by CallbackEntry::FnPtr");
+        std::memcpy(&fnPtr, &fn, sizeof(fnPtr));
+        if constexpr (sizeof(fn) == 2 * sizeof(std::uintptr_t)) {
+            std::uintptr_t adj = 0;
+            std::memcpy(&adj, reinterpret_cast<const char*>(&fn) + sizeof(fnPtr), sizeof(adj));
+            rawObj += adj;
+        }
+#else
+        fnPtr = reinterpret_cast<CallbackEntry::FnPtr>(fn);
+#endif
         RegisterCallbackInternal(
-            reinterpret_cast<CallbackObject*>(obj),
+            reinterpret_cast<CallbackObject*>(rawObj),
             TypedObject<TEvent, CallbackVars>::StaticId(),
             priority,
             flags,
-            reinterpret_cast<CallbackEntry::FnPtr>(fn));
+            fnPtr);
     }
 
     void RunCallbacks(CallbackVars& vars);
     void SortCallbacks();
+
+protected:
+    void ReleaseCallbacks();
 
 private:
     std::vector<std::vector<CallbackEntry>> m_callbacks;

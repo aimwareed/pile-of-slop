@@ -1,8 +1,5 @@
 #include "exception.hpp"
 
-extern "C" [[noreturn]] void __cdecl _invoke_watson(
-    const wchar_t*, const wchar_t*, const wchar_t*, unsigned, unsigned);
-
 namespace stdext {
 class exception {
 public:
@@ -30,8 +27,7 @@ public:
 }
 
 namespace std {
-void __cdecl _EmptyRaiseHandler(const stdext::exception&);
-void (__cdecl* _Raise_handler)(const stdext::exception&) = _EmptyRaiseHandler;
+extern void (__cdecl* _Raise_handler)(const stdext::exception&);
 }
 
 namespace stdext {
@@ -42,11 +38,11 @@ void exception::_Doraise() const {}
 [[noreturn]] void exception::_Raise() const {
     if (std::_Raise_handler) std::_Raise_handler(*this);
     _Doraise();
-    _invoke_watson(nullptr, nullptr, nullptr, 0, 0);
+    aw_cxx_exception("invoke_watson");
 }
 
 void bad_alloc::_Doraise() const {
-    _invoke_watson(nullptr, nullptr, nullptr, 0, 0);
+    aw_cxx_exception("invoke_watson");
 }
 
 bad_array_new_length::bad_array_new_length() noexcept : bad_alloc("bad array new length") {}

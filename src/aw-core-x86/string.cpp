@@ -5,6 +5,7 @@
 #endif
 #include <windows.h>
 #include <winternl.h>
+#undef AnsiLower // 🥀
 
 namespace aw {
 

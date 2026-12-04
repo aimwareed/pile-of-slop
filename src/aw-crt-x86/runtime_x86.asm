@@ -1,7 +1,6 @@
 ; MSVC assembler entry for the common Intel-syntax instruction bodies.
 .386
-.model flat
-.code
+_TEXT SEGMENT PARA PUBLIC USE32 'CODE'
 ALIGN_ENTRY MACRO
     ALIGN 16
 ENDM
@@ -18,4 +17,5 @@ PUBLIC __aulldiv
 PUBLIC __aullrem
 
 include aw-crt-x86/runtime_x86.inc
+_TEXT ENDS
 END

@@ -22,7 +22,7 @@ private:
     // Their meaning is unknown.
     std::vector<std::uint32_t> entries;
 };
-#if defined(_WIN32) && !defined(_WIN64)
+#if defined(_WIN32) && !defined(_WIN64) && (!defined(_ITERATOR_DEBUG_LEVEL) || _ITERATOR_DEBUG_LEVEL == 0)
 static_assert(sizeof(LibMem) == 52);
 #endif
 } // namespace aw::lua

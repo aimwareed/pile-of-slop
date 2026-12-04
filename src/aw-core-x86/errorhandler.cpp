@@ -150,7 +150,13 @@ void ErrorHandler(const char* message) {
 
     auto* tib = reinterpret_cast<NT_TIB*>(NtCurrentTeb());
     const uint64_t seed = GetLoaderData()->GetBinfuserSeed();
-    const std::string addrInfo = GetMemoryAddressInfo(_ReturnAddress(), nullptr, GetCurrentProcess());
+#ifdef _MSC_VER
+    void* caller = _ReturnAddress();
+#else
+    void* caller = __builtin_return_address(0);
+#endif
+    const std::string addrInfo =
+        GetMemoryAddressInfo(caller, nullptr, GetCurrentProcess());
 
     char header[512];
     std::snprintf(

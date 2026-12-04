@@ -1,4 +1,5 @@
 #include "../aw-core-x86/sincos.hpp"
+
 #include <float.h>
 
 namespace {
@@ -15,16 +16,16 @@ short classify(T value, T minimumNormal, T maximumFinite) {
 } // namespace
 
 extern "C" {
-
-// MSVC's floating-point linker marker is in the original zero-initialized data.
-int _fltused;
-
 short _dclass(double value) { return classify(value, DBL_MIN, DBL_MAX); }
 short _fdclass(float value) { return classify(value, FLT_MIN, FLT_MAX); }
 // The mapped Win32 CRT passes long double in the same eight bytes as double.
 short _ldclass(double value) { return classify(value, DBL_MIN, DBL_MAX); }
 int _dsign(double value) { return value < 0.0; }
+}
 
+// MSVC's floating-point linker marker is in the original zero-initialized data.
+extern "C" {
+int _fltused;
 }
 
 #if defined(_M_IX86) || defined(__i386__)

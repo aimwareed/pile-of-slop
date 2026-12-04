@@ -34,7 +34,7 @@ private:
     decltype(&HkSendNetMsg) sendNetMsg = nullptr;
     decltype(&HkSendDatagram) sendDatagram = nullptr;
 };
-#if defined(_WIN32) && !defined(_WIN64)
+#if defined(_WIN32) && !defined(_WIN64) && (!defined(_ITERATOR_DEBUG_LEVEL) || _ITERATOR_DEBUG_LEVEL == 0)
 static_assert(sizeof(NetChan) == 44 && sizeof(ParseNetMsg) == 20);
 #endif
 }

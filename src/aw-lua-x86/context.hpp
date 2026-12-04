@@ -1,6 +1,7 @@
 #pragma once
 #include "../aw-core-x86/mutex.hpp"
 #include "../aw-core-x86/typedobject.hpp"
+#include <string>
 #include <memory>
 #include <new>
 #include <vector>
